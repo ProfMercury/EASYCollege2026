@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<x-if $="$user$.groups['3049'] || $user$.groups['3181'] || $user$.groups['4057'] || $user$.groups['4480']">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>EASYSeroja | Sistem Pengurusan Kolej Kediaman (Penyelia)</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Archivo+Narrow:wght@400;600;700&display=swap"
+            rel="stylesheet">
+        <style>
+
+            :root {
+                --sidebar-width: 280px;
+                --topnav-height: 72px;
+                --bg-body: #F4F1EA;
+                --bg-card: #FFFFFF;
+                --red: #E03131;
+                --yellow: #F4C430;
+                --blue: #1C4E89;
+                --black: #111111;
+                --warm: #F4F1EA;
+                --olive: #675816;
+                --dark-blue: #1C4E89;
+                --royal-yellow: #F4C430;
+                --yellow-light: #F4F1EA;
+                --text-main: #111111;
+                --text-muted: #3D3D3D;
+                --border-color: #111111;
+                --border-brutal: 3px solid #111111;
+                --radius-lg: 0;
+                --radius-pill: 0;
+                --shadow-sm: 4px 4px 0 #111111;
+                --shadow-md: 4px 4px 0 #111111;
+                --shadow-brutal: 4px 4px 0 #111111;
+            }
+
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+
+            body {
+                font-family: 'Archivo', sans-serif;
+                background-color: var(--bg-body);
+                color: var(--text-main);
+                line-height: 1.55;
+                overflow-y: auto;
+                min-height: 100vh;
+            }
+
+            body::before {
+                content: '';
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                z-index: 0;
+                background:
+                    radial-gradient(circle closest-side, rgba(28,78,137,0.30) 0 100%, transparent 101%) -40px -60px / 520px 520px no-repeat,
+                    linear-gradient(#E03131, #E03131) calc(100% - 48px) 36px / 168px 168px no-repeat;
+            }
+            body::after {
+                content: '';
+                position: fixed;
+                right: 11%;
+                bottom: 7%;
+                width: 0;
+                height: 0;
+                border-left: 118px solid transparent;
+                border-right: 118px solid transparent;
+                border-bottom: 204px solid rgba(244,196,48,0.42);
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .intro-tag, .hero-tag, .info-badge, .info-field-label, .detail-label,
+            .copyright, .mobile-bottomnav a, .dir-section-title, .ops-card h3,
+            .ops-table th, .page-header, .brand h1 {
+                font-family: 'Archivo Narrow', 'Archivo', sans-serif;
+            }
+
+            .top-navbar {
+                position: fixed;
+                top: 0; left: 0; right: 0;
+                height: var(--topnav-height);
+                background: #FFFFFF;
+                border-bottom: 4px solid #111111;
+                z-index: 1000;
+                display: flex;
+                align-items: center;
+                padding: 0 0 0 0;
+                gap: 18px;
+            }
+            .top-navbar .brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                flex-shrink: 0;
+                text-decoration: none;
+                background: #111111;
+                height: 100%;
+                padding: 0 22px;
+            }
+            .brand-icon {
+                width: 40px; height: 40px;
+                background: #1C4E89;
+                color: #FFFFFF;
+                border: 3px solid #FFFFFF;
+                border-radius: 50%;
+                box-shadow: none;
+                display: flex; align-items: center; justify-content: center;
+                font-size: 1.2rem;
+            }
+            .brand h1 {
+                font-size: 1.2rem;
+                font-weight: 800;
+                color: #FFFFFF;
+                text-transform: uppercase;
+                letter-spacing: -0.04em;
+            }
+            .top-nav-links {
+                list-style: none;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                flex-grow: 1;
+                justify-content: center;
+            }
+            .top-nav-links > li { position: relative; }
+            .nav-single,
+            .nav-dropdown summary {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 14px;
+                border: 3px solid transparent;
+                border-left: 8px solid transparent;
+                border-radius: 0;
+                color: #111111;
+                font-weight: 700;
+                font-size: 0.88rem;
+                text-decoration: none;
+                cursor: pointer;
+                list-style: none;
+                background: transparent;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                font-family: 'Archivo Narrow', sans-serif;
+            }
+            .nav-dropdown summary::-webkit-details-marker { display: none; }
+            .nav-dropdown summary .arrow { font-size: 0.7rem; opacity: 0.7; transition: transform 0.2s ease; }
+            .nav-dropdown[open] summary .arrow { transform: rotate(180deg); }
+            .nav-single:hover,
+            .nav-dropdown summary:hover {
+                border-color: #111111;
+                border-left: 8px solid #E03131;
+                color: #111111;
+                background: #F4C430;
+                box-shadow: none;
+                transform: none;
+            }
+            .nav-single.active,
+            .nav-dropdown[open] summary {
+                background: #F4C430;
+                color: #111111;
+                border-color: #111111;
+                border-left: 8px solid #E03131;
+                box-shadow: none;
+            }
+            .submenu {
+                list-style: none;
+                position: absolute;
+                top: calc(100% + 4px);
+                left: 0;
+                min-width: 240px;
+                background: #FFFFFF;
+                border: 3px solid #111111;
+                box-shadow: 4px 4px 0 #111111;
+                border-radius: 0;
+                padding: 6px;
+                z-index: 1100;
+            }
+            .submenu a {
+                display: block;
+                padding: 8px 12px;
+                color: #111111;
+                text-decoration: none;
+                font-size: 0.85rem;
+                font-weight: 600;
+                border-radius: 0;
+                border: 2px solid transparent;
+                font-family: 'Archivo Narrow', sans-serif;
+            }
+            .submenu a:hover {
+                background: #1C4E89;
+                color: #FFFFFF;
+                border-color: #111111;
+            }
+            .topbar-logout {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 18px;
+                background: #111111;
+                color: #FFFFFF;
+                border: 3px solid #111111;
+                border-radius: 0;
+                box-shadow: 4px 4px 0 #E03131;
+                font-weight: 800;
+                font-size: 0.82rem;
+                text-decoration: none;
+                flex-shrink: 0;
+                margin-right: 20px;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                font-family: 'Archivo Narrow', sans-serif;
+            }
+            .topbar-logout:hover {
+                transform: translate(2px, 2px);
+                box-shadow: 2px 2px 0 #111111;
+            }
+            .nav-toggle {
+                display: none;
+                width: 42px; height: 42px;
+                border: 3px solid #111111;
+                background: #F4C430;
+                border-radius: 0;
+                box-shadow: 4px 4px 0 #111111;
+                cursor: pointer;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.1rem;
+                color: #111111;
+                margin-left: auto;
+            }
+
+            .page-layout {
+                display: flex;
+                min-height: calc(100vh - var(--topnav-height));
+                margin-top: var(--topnav-height);
+                position: relative;
+                z-index: 1;
+            }
+            .info-sidebar {
+                flex: 0 0 33.333%;
+                max-width: 33.333%;
+                border-right: 4px solid #111111;
+                background: #FFFFFF;
+                overflow-y: auto;
+                padding: 28px 24px;
+            }
+            .hero-section,
+            .content-section {
+                flex: 0 0 66.666%;
+                max-width: 66.666%;
+                display: flex;
+                flex-direction: column;
+                min-height: calc(100vh - var(--topnav-height));
+            }
+
+            .info-box {
+                border: 3px solid #111111;
+                border-radius: 0;
+                box-shadow: 4px 4px 0 #111111;
+                overflow: hidden;
+                background: #FFFFFF;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+            .info-box-header {
+                background: #1C4E89;
+                color: #FFFFFF;
+                padding: 28px 20px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                border-bottom: 3px solid #111111;
+            }
+            .info-pic {
+                width: 120px; height: 120px;
+                border-radius: 0;
+                border: 3px solid #111111;
+                box-shadow: 4px 4px 0 #F4C430;
+                overflow: hidden;
+                background: #F4F1EA;
+                margin-bottom: 16px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .info-pic img { width: 100%; height: 100%; object-fit: cover; }
+            .info-pic .fas { font-size: 2.5rem; color: #111111; }
+            .info-badge {
+                display: inline-block;
+                padding: 6px 16px;
+                background: #F4C430;
+                color: #111111;
+                border: 2px solid #111111;
+                border-radius: 0;
+                box-shadow: none;
+                font-weight: 800;
+                font-size: 0.78rem;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+            }
+            .info-box-body {
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                flex-grow: 1;
+            }
+            .info-field {
+                padding: 10px 12px;
+                background: #FFFFFF;
+                border: 2px solid #111111;
+                border-radius: 0;
+                box-shadow: 4px 4px 0 #111111;
+                border-left: 8px solid #E03131;
+            }
+            .info-field:nth-child(3n+2) { border-left-color: #1C4E89; }
+            .info-field:nth-child(3n) { border-left-color: #F4C430; }
+            .info-field-label {
+                font-size: 0.7rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                color: #675816;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                margin-bottom: 4px;
+                letter-spacing: 0.08em;
+            }
+            .info-field-label i { color: #E03131; }
+            .info-field-value {
+                font-size: 0.95rem;
+                font-weight: 700;
+                color: #111111;
+                word-break: break-word;
+            }
+            .info-box-footer {
+                padding: 16px 20px 20px;
+                border-top: 3px solid #111111;
+            }
+            .info-logout {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                width: 100%;
+                padding: 12px;
+                background: #111111;
+                color: #FFFFFF;
+                border: 3px solid #111111;
+                border-radius: 0;
+                box-shadow: 4px 4px 0 #E03131;
+                font-weight: 800;
+                text-decoration: none;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                font-family: 'Archivo Narrow', sans-serif;
+            }
+            .info-logout:hover {
+                transform: translate(2px, 2px);
+                box-shadow: 2px 2px 0 #111111;
+            }
+
+            .hero-panel, .content-hero {
+                flex-grow: 1;
+                background: #1C4E89;
+                color: #FFFFFF;
+                border-bottom: 4px solid #111111;
+                padding: 48px 56px;
+                position: relative;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 18px;
+            }
+            .content-hero {
+                flex-grow: 0;
+                justify-content: flex-start;
+                padding: 40px 48px;
+                gap: 14px;
+            }
+            .hero-panel::after, .content-hero::after {
+                content: '';
+                position: absolute;
+                right: 36px;
+                bottom: 36px;
+                width: 140px; height: 140px;
+                background: #E03131;
+                opacity: 1;
+                transform: none;
+                pointer-events: none;
+            }
+            .hero-panel::before, .content-hero::before {
+                content: '';
+                position: absolute;
+                right: 190px;
+                bottom: -30px;
+                width: 160px; height: 160px;
+                background: #F4C430;
+                border-radius: 50%;
+                pointer-events: none;
+            }
+            .hero-tag {
+                display: inline-block;
+                align-self: flex-start;
+                background: #F4C430;
+                color: #111111;
+                padding: 6px 14px;
+                border: 2px solid #111111;
+                border-radius: 0;
+                font-size: 0.78rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.14em;
+                position: relative;
+                z-index: 1;
+            }
+            .hero-brand {
+                font-size: clamp(2.8rem, 6vw, 4.6rem);
+                font-weight: 800;
+                line-height: 0.92;
+                text-transform: uppercase;
+                letter-spacing: -0.07em;
+                color: #FFFFFF;
+                position: relative;
+                z-index: 1;
+            }
+            .hero-lead {
+                font-size: 1.1rem;
+                max-width: 36rem;
+                font-weight: 400;
+                color: rgba(255,255,255,0.92);
+                position: relative;
+                z-index: 1;
+            }
+            .hero-ctas {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-top: 8px;
+                position: relative;
+                z-index: 1;
+            }
+            .hero-cta {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 14px 20px;
+                background: #FFFFFF;
+                color: #111111;
+                border: 3px solid #111111;
+                border-radius: 0;
+                box-shadow: 4px 4px 0 #111111;
+                text-decoration: none;
+                font-weight: 800;
+                font-size: 0.92rem;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                font-family: 'Archivo Narrow', sans-serif;
+            }
+            .hero-cta:hover {
+                background: #F4C430;
+                color: #111111;
+                transform: translate(4px, 4px);
+                box-shadow: 0 0 0 #111111;
+            }
+            .hero-cta.primary {
+                background: #E03131;
+                color: #FFFFFF;
+            }
+            .hero-cta.primary:hover {
+                background: #F4C430;
+                color: #111111;
+            }
+            .hero-foot {
+                padding: 18px 56px;
+                background: #FFFFFF;
+                border-top: 3px solid #111111;
+                font-size: 0.75rem;
+                font-weight: 700;
+                color: #675816;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                font-family: 'Archivo Narrow', sans-serif;
+            }
+            .content-body {
+                padding: 28px 40px;
+                flex-grow: 1;
+                background: transparent;
+            }
+            .quick-links-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 16px;
+                width: 100%;
+            }
+            .quick-link-card {
+                background: #FFFFFF;
+                border: 3px solid #111111;
+                border-radius: 0;
+                padding: 18px 20px;
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                text-decoration: none;
+                color: #111111;
+                font-weight: 800;
+                font-size: 1rem;
+                box-shadow: 4px 4px 0 #111111;
+            }
+            .quick-link-card:hover {
+                background: #F4C430;
+                transform: translate(4px, 4px);
+                box-shadow: 0 0 0 #111111;
+            }
+            .quick-link-card i {
+                width: 42px; height: 42px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.05rem;
+                color: #FFFFFF;
+                background: #E03131;
+                border: 2px solid #111111;
+                flex-shrink: 0;
+            }
+            .quick-link-card:nth-child(3n+1) i { background: #E03131; border-radius: 0; }
+            .quick-link-card:nth-child(3n+2) i { background: #1C4E89; border-radius: 50%; }
+            .quick-link-card:nth-child(3n) i {
+                background: #F4C430; color: #111111;
+                clip-path: polygon(50% 6%, 100% 100%, 0 100%);
+                border: none; width: 44px; height: 40px;
+            }
+            .quick-link-card:hover i { transform: none; }
+
+            @media (max-width: 1024px) {
+                .top-nav-links { display: none; }
+                .top-nav-links.open {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: stretch;
+                    position: absolute;
+                    top: var(--topnav-height);
+                    left: 0; right: 0;
+                    background: #FFFFFF;
+                    border-bottom: 4px solid #111111;
+                    padding: 12px;
+                    gap: 6px;
+                    z-index: 999;
+                }
+                .submenu {
+                    position: static;
+                    box-shadow: none;
+                    margin-top: 6px;
+                    min-width: 0;
+                }
+                .nav-toggle { display: flex; margin-left: 12px; }
+                .topbar-logout span { display: none; }
+                .topbar-logout { margin-right: 14px; padding: 10px; }
+                .page-layout { flex-direction: column; }
+                .info-sidebar,
+                .hero-section,
+                .content-section {
+                    flex: none;
+                    max-width: 100%;
+                    width: 100%;
+                }
+                .info-sidebar {
+                    border-right: none;
+                    border-bottom: 4px solid #111111;
+                    max-height: none;
+                }
+                .hero-section, .content-section { min-height: auto; }
+                .hero-panel, .content-hero { padding: 36px 24px; }
+                .content-body { padding: 24px 16px; }
+                .hero-foot { padding: 14px 24px; }
+                .quick-links-grid { grid-template-columns: 1fr 1fr; }
+            }
+            @media (max-width: 560px) {
+                .top-navbar { gap: 8px; }
+                .brand h1 { font-size: 1rem; }
+                .hero-brand { font-size: 2.2rem; }
+                .hero-ctas { flex-direction: column; }
+                .hero-cta { justify-content: center; }
+                .quick-links-grid { grid-template-columns: 1fr; }
+                .ops-card { padding: 16px; }
+                .ops-table th, .ops-table td { padding: 10px 12px; font-size: 0.85rem; }
+                .directory-grid { grid-template-columns: 1fr; }
+                .dir-profile-img { width: 72px; min-height: 88px; }
+            }
+
+        </style>
+    </head>
+
+    <body>
+        <header class="top-navbar">
+            <a href="#borang" class="brand">
+                <div class="brand-icon"><i class="fas fa-university"></i></div>
+                <h1>EASYSeroja</h1>
+            </a>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="top-nav-links" id="topNavLinks">
+                <li>
+                    <a href="#urus-pengguna" class="nav-single">
+                        <i class="fas fa-users-cog"></i> <span>Urus Pengguna</span>
+                    </a>
+                </li>
+                <li>
+                    <details class="nav-dropdown">
+                        <summary>
+                            <i class="fas fa-folder-open"></i> <span>Borang</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </summary>
+                        <ul class="submenu">
+                            <li><a href="#">Aduan kerosakan</a></li>
+                            <li><a href="#">Pendaftaran kolej</a></li>
+                            <li><a href="#">Pertukaran bilik</a></li>
+                            <li><a href="#">Daftar keluar bilik</a></li>
+                            <li><a href="#">Peminjaman fasiliti</a></li>
+                            <li><a href="#">Peminjaman kunci pendua</a></li>
+                            <li><a href="#">Penilaian kafeteria</a></li>
+                            <li><a href="#">Penutupan Sementara kafeteria</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="nav-dropdown">
+                        <summary>
+                            <i class="fas fa-database"></i> <span>Dataset</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </summary>
+                        <ul class="submenu">
+                            <li><a href="#">Aduan kerosakan</a></li>
+                            <li><a href="#">Pertukaran bilik</a></li>
+                            <li><a href="#">Peminjaman fasiliti</a></li>
+                            <li><a href="#">Peminjaman kunci pendua</a></li>
+                            <li><a href="#">Penutupan kafeteria</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="nav-dropdown">
+                        <summary>
+                            <i class="fas fa-chart-pie"></i> <span>Statistik</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </summary>
+                        <ul class="submenu">
+                            <li><a href="#">Aduan kerosakan</a></li>
+                            <li><a href="#">Pendaftaran kolej</a></li>
+                            <li><a href="#">Pertukaran bilik</a></li>
+                            <li><a href="#">Daftar keluar bilik</a></li>
+                            <li><a href="#">Peminjaman fasiliti</a></li>
+                            <li><a href="#">Peminjaman kunci pendua</a></li>
+                            <li><a href="#">Penilaian kafeteria</a></li>
+                            <li><a href="#">Penutupan kafeteria</a></li>
+                        </ul>
+                    </details>
+                </li>
+            </ul>
+
+            <a href="{{$.logoutUrl}}" class="topbar-logout">
+                <i class="fas fa-sign-out-alt"></i><span>Log Keluar</span>
+            </a>
+        </header>
+
+        <div class="page-layout">
+            <!-- INFO BOX — 1/3 -->
+            <aside class="info-sidebar">
+                <div class="info-box">
+                    <x-if $="(($user$.attributes.staff)==false)">
+                        <div class="info-box-header">
+                            <div class="info-pic">
+                                <img src="https://studentphotos.unimas.my/{{$.no_matrik}}.jpg"
+                                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                                    alt="Profile">
+                                <span class="fas fa-user" style="display:none;"></span>
+                            </div>
+                            <div class="info-badge">Pelajar</div>
+                        </div>
+                        <div class="info-box-body">
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-user"></i> Nama Penuh</div>
+                                <div class="info-field-value">{{$.nama_penuh}}</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-id-card"></i> No. Matrik</div>
+                                <div class="info-field-value">{{$.no_matrik}}</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-building"></i> Kolej</div>
+                                <div class="info-field-value">{{$.kolej}}</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-cube"></i> Blok</div>
+                                <div class="info-field-value">{{$.blok_kediaman}}</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-door-open"></i> No. Bilik</div>
+                                <div class="info-field-value">{{$.no_apartmen}}</div>
+                            </div>
+                        </div>
+                        <x-else />
+                        <div class="info-box-header">
+                            <div class="info-pic">
+                                <img src="https://directory.unimas.my/assets/images/staffpic/{{$.no_staf}}.jpg"
+                                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                                    alt="Profile">
+                                <span class="fas fa-user" style="display:none;"></span>
+                            </div>
+                            <div class="info-badge">Staf / Penyelia</div>
+                        </div>
+                        <div class="info-box-body">
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-user"></i> Nama Penuh</div>
+                                <div class="info-field-value">{{$.nama_penuh}}</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-id-badge"></i> No. Staf</div>
+                                <div class="info-field-value">{{$.no_staf}}</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-briefcase"></i> PTj</div>
+                                <div class="info-field-value">{{$.ptj}}</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-map-marker-alt"></i> Pejabat</div>
+                                <div class="info-field-value">{{$.pejabat}}</div>
+                            </div>
+                        </div>
+                    </x-if>
+                    <div class="info-box-footer">
+                        <a href="{{$.logoutUrl}}" class="info-logout">
+                            <i class="fas fa-sign-out-alt"></i> Log Keluar
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- FORMS CONTENT — 2/3 -->
+            <main class="content-section" id="borang">
+                <div class="content-hero">
+                    <span class="hero-tag">Borang (Penyelia)</span>
+                    <h2 class="hero-brand">Senarai Borang</h2>
+                    <p class="hero-lead">Sila pilih borang yang berkaitan dari senarai di bawah.</p>
+                </div>
+                <div class="content-body">
+                    <div class="quick-links-grid">
+                        <a href="#" class="quick-link-card"><i class="fas fa-tools"></i><span>Aduan kerosakan</span></a>
+                        <a href="#" class="quick-link-card"><i class="fas fa-file-signature"></i><span>Pendaftaran kolej</span></a>
+                        <a href="#" class="quick-link-card"><i class="fas fa-exchange-alt"></i><span>Pertukaran bilik</span></a>
+                        <a href="#" class="quick-link-card"><i class="fas fa-sign-out-alt"></i><span>Daftar keluar bilik/apartmen</span></a>
+                        <a href="#" class="quick-link-card"><i class="fas fa-basketball-ball"></i><span>Peminjaman fasiliti dan kemudahan</span></a>
+                        <a href="#" class="quick-link-card"><i class="fas fa-key"></i><span>Peminjaman kunci pendua</span></a>
+                        <a href="#" class="quick-link-card"><i class="fas fa-utensils"></i><span>Penilaian dan aduan kafeteria</span></a>
+                        <a href="#" class="quick-link-card"><i class="fas fa-store-slash"></i><span>Penutupan sementara kafeteria</span></a>
+                    </div>
+                </div>
+                <div class="hero-foot">&copy; 2026 Kolej Seroja</div>
+            </main>
+        </div>
+    </body>
+
+    <x-else />
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>EASYSeroja | Sistem Pengurusan Kolej Kediaman</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Archivo+Narrow:wght@400;600;700&display=swap"
+            rel="stylesheet">
+        <style>
+
+            :root {
+                --sidebar-width: 280px;
+                --topnav-height: 72px;
+                --bg-body: #F4F1EA;
+                --bg-card: #FFFFFF;
+                --red: #E03131;
+                --yellow: #F4C430;
+                --blue: #1C4E89;
+                --black: #111111;
+                --warm: #F4F1EA;
+                --olive: #675816;
+                --dark-blue: #111111;
+                --royal-yellow: #F4C430;
+                --yellow-light: #F4F1EA;
+                --text-main: #111111;
+                --text-muted: #3D3D3D;
+                --border-color: #111111;
+                --border-brutal: 3px solid #111111;
+                --radius-lg: 0;
+                --radius-pill: 0;
+                --shadow-sm: 4px 4px 0 #111111;
+                --shadow-md: 4px 4px 0 #111111;
+                --shadow-brutal: 4px 4px 0 #111111;
+            }
+
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+
+            body {
+                font-family: 'Archivo', sans-serif;
+                background-color: var(--bg-body);
+                color: var(--text-main);
+                line-height: 1.55;
+                overflow-y: auto;
+                min-height: 100vh;
+            }
+
+            body::before {
+                content: '';
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                z-index: 0;
+                background:
+                    radial-gradient(circle closest-side, rgba(28,78,137,0.30) 0 100%, transparent 101%) -40px -60px / 520px 520px no-repeat,
+                    linear-gradient(#E03131, #E03131) calc(100% - 48px) 36px / 168px 168px no-repeat;
+            }
+            body::after {
+                content: '';
+                position: fixed;
+                right: 11%;
+                bottom: 7%;
+                width: 0;
+                height: 0;
+                border-left: 118px solid transparent;
+                border-right: 118px solid transparent;
+                border-bottom: 204px solid rgba(244,196,48,0.42);
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .intro-tag, .hero-tag, .info-badge, .info-field-label, .detail-label,
+            .copyright, .mobile-bottomnav a, .dir-section-title, .ops-card h3,
+            .ops-table th, .page-header, .brand h1 {
+                font-family: 'Archivo Narrow', 'Archivo', sans-serif;
+            }
+
+            .top-navbar {
+                position: fixed;
+                top: 0; left: 0; right: 0;
+                height: var(--topnav-height);
+                background: #FFFFFF;
+                border-bottom: 4px solid #111111;
+                z-index: 1000;
+                display: flex;
+                align-items: center;
+                padding: 0 0 0 0;
+                gap: 18px;
+            }
+            .top-navbar .brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                flex-shrink: 0;
+                text-decoration: none;
+                background: #111111;
+                height: 100%;
+                padding: 0 22px;
+            }
+            .brand-icon {
+                width: 40px; height: 40px;
+                background: #E03131;
+                color: #FFFFFF;
+                border: 3px solid #FFFFFF;
+                border-radius: 0;
+                box-shadow: none;
+                display: flex; align-items: center; justify-content: center;
+                font-size: 1.2rem;
+            }
+            .brand h1 {
+                font-size: 1.2rem;
+                font-weight: 800;
+                color: #FFFFFF;
+                text-transform: uppercase;
+                letter-spacing: -0.04em;
+            }
+            .top-nav-links {
+                list-style: none;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                flex-grow: 1;
+                justify-content: center;
+            }
+            .top-nav-links > li { position: relative; }
+            .nav-single,
+            .nav-dropdown summary {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 14px;
+                border: 3px solid transparent;
+                border-left: 8px solid transparent;
+                border-radius: 0;
+                color: #111111;
+                font-weight: 700;
+                font-size: 0.88rem;
+                text-decoration: none;
+                cursor: pointer;
+                list-style: none;
+                background: transparent;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                font-family: 'Archivo Narrow', sans-serif;
+            }
+            .nav-dropdown summary::-webkit-details-marker { display: none; }
+            .nav-dropdown summary .arrow { font-size: 0.7rem; opacity: 0.7; transition: transform 0.2s ease; }
+            .nav-dropdown[open] summary .arrow { transform: rotate(180deg); }
+            .nav-single:hover,
+            .nav-dropdown summary:hover {
+                border-color: #111111;
+                border-left: 8px solid #E03131;
+                color: #111111;
+                background: #F4C430;
+                box-shadow: none;
+                transform: none;
+            }
+            .nav-single.active,
+            .nav-dropdown[open] summary {
+                background: #F4C430;
+                color: #111111;
+                border-color: #111111;
+                border-left: 8px solid #E03131;
+                box-shadow: none;
+            }
+            .submenu {
+                list-style: none;
+                position: absolute;
+                top: calc(100% + 4px);
+                left: 0;
+                min-width: 240px;
+                background: #FFFFFF;
+                border: 3px solid #111111;
+                box-shadow: 4px 4px 0 #111111;
+                border-radius: 0;
+                padding: 6px;
+                z-index: 1100;
+            }
+            .submenu a {
+                display: block;
+                padding: 8px 12px;
+                color: #111111;
+                text-decoration: none;
+                font-size: 0.85rem;
+                font-weight: 600;
+                border-radius: 0;
+                border: 2px solid transparent;
+                font-family: 'Archivo Narrow', sans-serif;
+            }
+            .submenu a:hover {
+                background: #E03131;
+                color: #FFFFFF;
+                border-color: #111111;
+            }
+            .topbar-logout {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 18px;
+                background: #E03131;
+                color: #FFFFFF;
+                border: 3px solid #111111;
+                border-radius: 0;
+                box-shadow: 4px 4px 0 #111111;
+                font-weight: 800;
+                font-size: 0.82rem;
+                text-decoration: none;
+                flex-shrink: 0;
+                margin-right: 20px;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                font-family: 'Archivo Narrow', sans-serif;
+            }
+            .topbar-logout:hover {
+                transform: translate(2px, 2px);
+                box-shadow: 2px 2px 0 #111111;
+            }
+            .nav-toggle {
+                display: none;
+                width: 42px; height: 42px;
+                border: 3px solid #111111;
+                background: #F4C430;
+                border-radius: 0;
+                box-shadow: 4px 4px 0 #111111;
+                cursor: pointer;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.1rem;
+                color: #111111;
+                margin-left: auto;
+            }
+
+            .page-layout {
+                display: flex;
+                min-height: calc(100vh - var(--topnav-height));
+                margin-top: var(--topnav-height);
+                position: relative;
+                z-index: 1;
+            }
+            .info-sidebar {
+                flex: 0 0 33.333%;
+                max-width: 33.333%;
+                border-right: 4px solid #111111;
+                background: #FFFFFF;
+                overflow-y: auto;
+                padding: 28px 24px;
+            }
+            .hero-section,
+            .content-section {
+                flex: 0 0 66.666%;
+                max-width: 66.666%;
+                display: flex;
+                flex-direction: column;
+                min-height: calc(100vh - var(--topnav-height));
+            }
+
+            .info-box {
+                border: 3px solid #111111;
+                border-radius: 0;
+                box-shadow: 4px 4px 0 #111111;
+                overflow: hidden;
+                background: #FFFFFF;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+            .info-box-header {
+                background: #111111;
+                color: #FFFFFF;
+                padding: 28px 20px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                border-bottom: 3px solid #111111;
+            }
+            .info-pic {
+                width: 120px; height: 120px;
+                border-radius: 0;
+                border: 3px solid #111111;
+                box-shadow: 4px 4px 0 #F4C430;
+                overflow: hidden;
+                background: #F4F1EA;
+                margin-bottom: 16px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .info-pic img { width: 100%; height: 100%; object-fit: cover; }
+            .info-pic .fas { font-size: 2.5rem; color: #111111; }
+            .info-badge {
+                display: inline-block;
+                padding: 6px 16px;
+                background: #F4C430;
+                color: #111111;
+                border: 2px solid #111111;
+                border-radius: 0;
+                box-shadow: none;
+                font-weight: 800;
+                font-size: 0.78rem;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+            }
+            .info-box-body {
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                flex-grow: 1;
+            }
+            .info-field {
+                padding: 10px 12px;
+                background: #FFFFFF;
+                border: 2px solid #111111;
+                border-radius: 0;
+                box-shadow: 4px 4px 0 #111111;
+                border-left: 8px solid #E03131;
+            }
+            .info-field:nth-child(3n+2) { border-left-color: #1C4E89; }
+            .info-field:nth-child(3n) { border-left-color: #F4C430; }
+            .info-field-label {
+                font-size: 0.7rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                color: #675816;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                margin-bottom: 4px;
+                letter-spacing: 0.08em;
+            }
+            .info-field-label i { color: #E03131; }
+            .info-field-value {
+                font-size: 0.95rem;
+                font-weight: 700;
+                color: #111111;
+                word-break: break-word;
+            }
+            .info-box-footer {
+                padding: 16px 20px 20px;
+                border-top: 3px solid #111111;
+            }
+            .info-logout {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                width: 100%;
+                padding: 12px;
+                background: #E03131;
+                color: #FFFFFF;
+                border: 3px solid #111111;
+                border-radius: 0;
+                box-shadow: 4px 4px 0 #111111;
+                font-weight: 800;
+                text-decoration: none;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                font-family: 'Archivo Narrow', sans-serif;
+            }
+            .info-logout:hover {
+                transform: translate(2px, 2px);
+                box-shadow: 2px 2px 0 #111111;
+            }
+
+            .hero-panel, .content-hero {
+                flex-grow: 1;
+                background: #111111;
+                color: #FFFFFF;
+                border-bottom: 4px solid #111111;
+                padding: 48px 56px;
+                position: relative;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 18px;
+            }
+            .content-hero {
+                flex-grow: 0;
+                justify-content: flex-start;
+                padding: 40px 48px;
+                gap: 14px;
+            }
+            .hero-panel::after, .content-hero::after {
+                content: '';
+                position: absolute;
+                right: 36px;
+                bottom: 36px;
+                width: 140px; height: 140px;
+                background: #E03131;
+                opacity: 1;
+                transform: none;
+                pointer-events: none;
+            }
+            .hero-panel::before, .content-hero::before {
+                content: '';
+                position: absolute;
+                right: 190px;
+                bottom: -30px;
+                width: 160px; height: 160px;
+                background: #F4C430;
+                border-radius: 50%;
+                pointer-events: none;
+            }
+            .hero-tag {
+                display: inline-block;
+                align-self: flex-start;
+                background: #F4C430;
+                color: #111111;
+                padding: 6px 14px;
+                border: 2px solid #111111;
+                border-radius: 0;
+                font-size: 0.78rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.14em;
+                position: relative;
+                z-index: 1;
+            }
+            .hero-brand {
+                font-size: clamp(2.8rem, 6vw, 4.6rem);
+                font-weight: 800;
+                line-height: 0.92;
+                text-transform: uppercase;
+                letter-spacing: -0.07em;
+                color: #FFFFFF;
+                position: relative;
+                z-index: 1;
+            }
+            .hero-lead {
+                font-size: 1.1rem;
+                max-width: 36rem;
+                font-weight: 400;
+                color: rgba(255,255,255,0.92);
+                position: relative;
+                z-index: 1;
+            }
+            .hero-ctas {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-top: 8px;
+                position: relative;
+                z-index: 1;
+            }
+            .hero-cta {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 14px 20px;
+                background: #FFFFFF;
+                color: #111111;
+                border: 3px solid #111111;
+                border-radius: 0;
+                box-shadow: 4px 4px 0 #111111;
+                text-decoration: none;
+                font-weight: 800;
+                font-size: 0.92rem;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                font-family: 'Archivo Narrow', sans-serif;
+            }
+            .hero-cta:hover {
+                background: #F4C430;
+                color: #111111;
+                transform: translate(4px, 4px);
+                box-shadow: 0 0 0 #111111;
+            }
+            .hero-cta.primary {
+                background: #E03131;
+                color: #FFFFFF;
+            }
+            .hero-cta.primary:hover {
+                background: #F4C430;
+                color: #111111;
+            }
+            .hero-foot {
+                padding: 18px 56px;
+                background: #FFFFFF;
+                border-top: 3px solid #111111;
+                font-size: 0.75rem;
+                font-weight: 700;
+                color: #675816;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                font-family: 'Archivo Narrow', sans-serif;
+            }
+            .content-body {
+                padding: 28px 40px;
+                flex-grow: 1;
+                background: transparent;
+            }
+            .quick-links-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 16px;
+                width: 100%;
+            }
+            .quick-link-card {
+                background: #FFFFFF;
+                border: 3px solid #111111;
+                border-radius: 0;
+                padding: 18px 20px;
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                text-decoration: none;
+                color: #111111;
+                font-weight: 800;
+                font-size: 1rem;
+                box-shadow: 4px 4px 0 #111111;
+            }
+            .quick-link-card:hover {
+                background: #F4C430;
+                transform: translate(4px, 4px);
+                box-shadow: 0 0 0 #111111;
+            }
+            .quick-link-card i {
+                width: 42px; height: 42px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.05rem;
+                color: #FFFFFF;
+                background: #E03131;
+                border: 2px solid #111111;
+                flex-shrink: 0;
+            }
+            .quick-link-card:nth-child(3n+1) i { background: #E03131; border-radius: 0; }
+            .quick-link-card:nth-child(3n+2) i { background: #1C4E89; border-radius: 50%; }
+            .quick-link-card:nth-child(3n) i {
+                background: #F4C430; color: #111111;
+                clip-path: polygon(50% 6%, 100% 100%, 0 100%);
+                border: none; width: 44px; height: 40px;
+            }
+            .quick-link-card:hover i { transform: none; }
+
+            @media (max-width: 1024px) {
+                .top-nav-links { display: none; }
+                .top-nav-links.open {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: stretch;
+                    position: absolute;
+                    top: var(--topnav-height);
+                    left: 0; right: 0;
+                    background: #FFFFFF;
+                    border-bottom: 4px solid #111111;
+                    padding: 12px;
+                    gap: 6px;
+                    z-index: 999;
+                }
+                .submenu {
+                    position: static;
+                    box-shadow: none;
+                    margin-top: 6px;
+                    min-width: 0;
+                }
+                .nav-toggle { display: flex; margin-left: 12px; }
+                .topbar-logout span { display: none; }
+                .topbar-logout { margin-right: 14px; padding: 10px; }
+                .page-layout { flex-direction: column; }
+                .info-sidebar,
+                .hero-section,
+                .content-section {
+                    flex: none;
+                    max-width: 100%;
+                    width: 100%;
+                }
+                .info-sidebar {
+                    border-right: none;
+                    border-bottom: 4px solid #111111;
+                    max-height: none;
+                }
+                .hero-section, .content-section { min-height: auto; }
+                .hero-panel, .content-hero { padding: 36px 24px; }
+                .content-body { padding: 24px 16px; }
+                .hero-foot { padding: 14px 24px; }
+                .quick-links-grid { grid-template-columns: 1fr 1fr; }
+            }
+            @media (max-width: 560px) {
+                .top-navbar { gap: 8px; }
+                .brand h1 { font-size: 1rem; }
+                .hero-brand { font-size: 2.2rem; }
+                .hero-ctas { flex-direction: column; }
+                .hero-cta { justify-content: center; }
+                .quick-links-grid { grid-template-columns: 1fr; }
+                .ops-card { padding: 16px; }
+                .ops-table th, .ops-table td { padding: 10px 12px; font-size: 0.85rem; }
+                .directory-grid { grid-template-columns: 1fr; }
+                .dir-profile-img { width: 72px; min-height: 88px; }
+            }
+
+        </style>
+    </head>
+
+    <body>
+        <header class="top-navbar">
+            <a href="#borang" class="brand">
+                <div class="brand-icon"><i class="fas fa-university"></i></div>
+                <h1>EASYSeroja</h1>
+            </a>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="top-nav-links" id="topNavLinks">
+                <li>
+                    <details class="nav-dropdown">
+                        <summary>
+                            <i class="fas fa-folder-open"></i> <span>Borang</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </summary>
+                        <ul class="submenu">
+                            <li><a href="#">Aduan kerosakan</a></li>
+                            <li><a href="#">Pendaftaran kolej</a></li>
+                            <li><a href="#">Pertukaran bilik</a></li>
+                            <li><a href="#">Daftar keluar bilik</a></li>
+                            <li><a href="#">Peminjaman fasiliti</a></li>
+                            <li><a href="#">Peminjaman kunci pendua</a></li>
+                            <li><a href="#">Penilaian kafeteria</a></li>
+                            <li><a href="#">Penutupan kafeteria</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="nav-dropdown">
+                        <summary>
+                            <i class="fas fa-database"></i> <span>Dataset</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </summary>
+                        <ul class="submenu">
+                            <li><a href="#">Aduan kerosakan</a></li>
+                            <li><a href="#">Pertukaran bilik</a></li>
+                            <li><a href="#">Peminjaman fasiliti</a></li>
+                            <li><a href="#">Peminjaman kunci pendua</a></li>
+                            <li><a href="#">Penutupan kafeteria</a></li>
+                        </ul>
+                    </details>
+                </li>
+            </ul>
+
+            <a href="{{$.logoutUrl}}" class="topbar-logout">
+                <i class="fas fa-sign-out-alt"></i><span>Log Keluar</span>
+            </a>
+        </header>
+
+        <div class="page-layout">
+            <aside class="info-sidebar">
+                <div class="info-box">
+                    <x-if $="(($user$.attributes.staff)==false)">
+                        <div class="info-box-header">
+                            <div class="info-pic">
+                                <img src="https://studentphotos.unimas.my/{{$.no_matrik}}.jpg"
+                                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                                    alt="Profile">
+                                <span class="fas fa-user" style="display:none;"></span>
+                            </div>
+                            <div class="info-badge">Pelajar</div>
+                        </div>
+                        <div class="info-box-body">
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-user"></i> Nama Penuh</div>
+                                <div class="info-field-value">{{$.nama_penuh}}</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-id-card"></i> No. Matrik</div>
+                                <div class="info-field-value">{{$.no_matrik}}</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-building"></i> Kolej</div>
+                                <div class="info-field-value">{{$.kolej}}</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-cube"></i> Blok</div>
+                                <div class="info-field-value">{{$.blok_kediaman}}</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-door-open"></i> No. Bilik</div>
+                                <div class="info-field-value">{{$.no_apartmen}}</div>
+                            </div>
+                        </div>
+                        <x-else />
+                        <div class="info-box-header">
+                            <div class="info-pic">
+                                <img src="https://directory.unimas.my/assets/images/staffpic/{{$.no_staf}}.jpg"
+                                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                                    alt="Profile">
+                                <span class="fas fa-user" style="display:none;"></span>
+                            </div>
+                            <div class="info-badge">Staf</div>
+                        </div>
+                        <div class="info-box-body">
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-user"></i> Nama Penuh</div>
+                                <div class="info-field-value">{{$.nama_penuh}}</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-id-badge"></i> No. Staf</div>
+                                <div class="info-field-value">{{$.no_staf}}</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-briefcase"></i> PTj</div>
+                                <div class="info-field-value">{{$.ptj}}</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-field-label"><i class="fas fa-map-marker-alt"></i> Pejabat</div>
+                                <div class="info-field-value">{{$.pejabat}}</div>
+                            </div>
+                        </div>
+                    </x-if>
+                    <div class="info-box-footer">
+                        <a href="{{$.logoutUrl}}" class="info-logout">
+                            <i class="fas fa-sign-out-alt"></i> Log Keluar
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="content-section" id="borang">
+                <div class="content-hero">
+                    <span class="hero-tag">Borang</span>
+                    <h2 class="hero-brand">Senarai Borang</h2>
+                    <p class="hero-lead">Sila pilih borang yang berkaitan dari senarai di bawah.</p>
+                </div>
+                <div class="content-body">
+                    <div class="quick-links-grid">
+                        <a href="#" class="quick-link-card"><i class="fas fa-tools"></i><span>Aduan kerosakan</span></a>
+                        <a href="#" class="quick-link-card"><i class="fas fa-file-signature"></i><span>Pendaftaran kolej</span></a>
+                        <a href="#" class="quick-link-card"><i class="fas fa-exchange-alt"></i><span>Pertukaran bilik</span></a>
+                        <a href="#" class="quick-link-card"><i class="fas fa-sign-out-alt"></i><span>Daftar keluar bilik/apartmen</span></a>
+                        <a href="#" class="quick-link-card"><i class="fas fa-basketball-ball"></i><span>Peminjaman fasiliti dan kemudahan</span></a>
+                        <a href="#" class="quick-link-card"><i class="fas fa-key"></i><span>Peminjaman kunci pendua</span></a>
+                        <a href="#" class="quick-link-card"><i class="fas fa-utensils"></i><span>Penilaian dan aduan kafeteria</span></a>
+                        <a href="#" class="quick-link-card"><i class="fas fa-store-slash"></i><span>Penutupan sementara kafeteria</span></a>
+                    </div>
+                </div>
+                <div class="hero-foot">&copy; 2026 Kolej Seroja</div>
+            </main>
+        </div>
+    </body>
+</x-if>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const sidebarDropdowns = document.querySelectorAll(".nav-dropdown");
+        sidebarDropdowns.forEach(dropdown => {
+            dropdown.addEventListener("toggle", function () {
+                if (this.open) {
+                    sidebarDropdowns.forEach(other => {
+                        if (other !== this) other.removeAttribute("open");
+                    });
+                }
+            });
+        });
+
+        const toggles = document.querySelectorAll("#navToggle");
+        const menus = document.querySelectorAll("#topNavLinks");
+        toggles.forEach((btn, i) => {
+            btn.addEventListener("click", () => {
+                const menu = menus[i] || menus[0];
+                if (menu) menu.classList.toggle("open");
+            });
+        });
+    });
+</script>
+
+</html>

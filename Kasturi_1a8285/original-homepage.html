@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<x-if $="$user$.groups['3049'] || $user$.groups['3181'] || $user$.groups['4057'] || $user$.groups['4480']">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>EASYKasturi | Sistem Pengurusan Kolej Kediaman (Penyelia)</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet">
+
+        <style>
+            :root {
+                --sidebar-width: 280px;
+                --bg-body: #F8F9FA;
+                --bg-card: #FFFFFF;
+                --dark-blue: #1a8285;
+                --royal-yellow: #f0f4f8;
+                --yellow-light: #FFF8E1;
+                --text-main: #1a8285;
+                --text-muted: #5C6F84;
+                --border-color: #E6EAF0;
+                --radius-lg: 16px;
+                --radius-pill: 50px;
+                --shadow-sm: 0 4px 12px rgba(10, 37, 64, 0.04);
+                --shadow-md: 0 8px 24px rgba(10, 37, 64, 0.08);
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Manrope', sans-serif;
+                background-color: var(--bg-body);
+                color: var(--text-main);
+                line-height: 1.6;
+                overflow-y: auto;
+            }
+
+            /* SIDEBAR */
+            .sidebar {
+                width: var(--sidebar-width);
+                background: var(--bg-card);
+                padding: 30px 25px;
+                height: 100vh;
+                position: fixed;
+                left: 0;
+                top: 0;
+                display: flex;
+                flex-direction: column;
+                border-right: 1px solid var(--border-color);
+                z-index: 1000;
+                overflow-y: auto;
+            }
+
+            .sidebar::-webkit-scrollbar {
+                width: 4px;
+            }
+
+            .sidebar::-webkit-scrollbar-thumb {
+                background: var(--border-color);
+                border-radius: 10px;
+            }
+
+            .brand {
+                margin-bottom: 30px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            /* TEMA PENYELIA: Icon Brand Biru, Teks Kuning */
+            .brand-icon {
+                width: 35px;
+                height: 35px;
+                background: var(--dark-blue);
+                color: var(--royal-yellow);
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.3rem;
+                flex-shrink: 0;
+            }
+
+            .brand h1 {
+                font-size: 1.3rem;
+                font-weight: 800;
+                color: var(--dark-blue);
+                letter-spacing: -0.5px;
+            }
+
+            .user-card {
+                background: var(--bg-body);
+                padding: 12px;
+                border-radius: var(--radius-lg);
+                margin-bottom: 25px;
+                border: 1px solid var(--border-color);
+            }
+
+            /* TEMA PENYELIA: Profil Bulat Kuning, Ikon Biru */
+            .user-pic {
+                width: 40px;
+                height: 40px;
+                background: var(--royal-yellow);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.1rem;
+                color: var(--dark-blue);
+                overflow: hidden;
+                flex-shrink: 0;
+            }
+
+            .user-details h4 {
+                font-size: 0.85rem;
+                font-weight: 700;
+                margin-bottom: 2px;
+                color: var(--dark-blue);
+            }
+
+            .user-details span {
+                font-size: 0.7rem;
+                color: var(--text-muted);
+            }
+
+            /* SIDEBAR NAV DROPDOWNS */
+            .nav-links {
+                list-style: none;
+                flex-grow: 1;
+            }
+
+            .nav-links li {
+                margin-bottom: 5px;
+            }
+
+            .nav-dropdown summary {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 10px 15px;
+                border-radius: 10px;
+                color: var(--text-muted);
+                font-weight: 600;
+                font-size: 0.9rem;
+                transition: all 0.3s ease;
+                border: 2px solid transparent;
+                cursor: pointer;
+                list-style: none;
+            }
+
+            .nav-dropdown summary::-webkit-details-marker {
+                display: none;
+            }
+
+            .nav-dropdown summary .menu-title {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .nav-dropdown summary i.main-icon {
+                font-size: 1rem;
+                width: 20px;
+                text-align: center;
+                transition: color 0.3s ease;
+            }
+
+            .nav-dropdown summary i.arrow {
+                font-size: 0.75rem;
+                transition: transform 0.3s ease;
+                opacity: 0.7;
+            }
+
+            /* TEMA PENYELIA: Hover Nav Biru */
+            .nav-dropdown summary:hover {
+                border-color: var(--dark-blue);
+                color: var(--dark-blue);
+                transform: translateX(5px);
+            }
+
+            .nav-dropdown summary:hover i.main-icon {
+                color: var(--dark-blue);
+            }
+
+            .nav-dropdown[open] summary {
+                color: var(--dark-blue);
+                border-color: var(--border-color);
+            }
+
+            .nav-dropdown[open] summary i.main-icon {
+                color: var(--dark-blue);
+            }
+
+            .nav-dropdown[open] summary i.arrow {
+                transform: rotate(180deg);
+            }
+
+            /* SINGLE NAV LINK (NON-DROPDOWN) */
+            .nav-single {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 10px 15px;
+                border-radius: 10px;
+                color: var(--text-muted);
+                font-weight: 600;
+                font-size: 0.9rem;
+                transition: all 0.3s ease;
+                border: 2px solid transparent;
+                text-decoration: none;
+                cursor: pointer;
+            }
+
+            .nav-single .menu-title {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .nav-single i.main-icon {
+                font-size: 1rem;
+                width: 20px;
+                text-align: center;
+                transition: color 0.3s ease;
+            }
+
+            .nav-single:hover {
+                border-color: var(--dark-blue);
+                color: var(--dark-blue);
+                transform: translateX(5px);
+            }
+
+            .nav-single:hover i.main-icon {
+                color: var(--dark-blue);
+            }
+
+            .submenu {
+                list-style: none;
+                padding: 5px 0 10px 45px;
+            }
+
+            .submenu li {
+                margin-bottom: 2px;
+            }
+
+            .submenu a {
+                display: block;
+                padding: 6px 10px;
+                color: var(--text-muted);
+                text-decoration: none;
+                font-size: 0.8rem;
+                font-weight: 500;
+                border-radius: 8px;
+                transition: all 0.2s ease;
+            }
+
+            .submenu a:hover {
+                color: var(--royal-yellow);
+                background: var(--dark-blue);
+                transform: translateX(3px);
+            }
+
+            /* LOGOUT BUTTON */
+            .logout-btn {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 11px 15px;
+                border-radius: 10px;
+                border: 2px solid #FECDD3;
+                background: #FFF5F5;
+                color: #E53E3E;
+                font-family: 'Manrope', sans-serif;
+                font-weight: 700;
+                font-size: 0.9rem;
+                cursor: pointer;
+                width: 100%;
+                margin-top: 12px;
+                transition: all 0.25s ease;
+                text-decoration: none;
+            }
+
+            .logout-btn i {
+                font-size: 1rem;
+                width: 20px;
+                text-align: center;
+            }
+
+            .logout-btn:hover {
+                background: #E53E3E;
+                border-color: #E53E3E;
+                color: #fff;
+                transform: translateX(5px);
+            }
+
+            .sidebar-footer {
+                margin-top: auto;
+                padding-top: 15px;
+                border-top: 1px solid var(--border-color);
+            }
+
+            .copyright {
+                font-size: 0.7rem;
+                color: var(--text-muted);
+                text-align: center;
+                margin-top: 12px;
+            }
+
+            /* MOBILE TOP BAR */
+            .mobile-topbar {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 56px;
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border-color);
+                z-index: 1000;
+                align-items: center;
+                padding: 0 16px;
+                gap: 10px;
+            }
+
+            .mobile-topbar .brand-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 1rem;
+                border-radius: 8px;
+            }
+
+            .mobile-topbar h1 {
+                font-size: 1.1rem;
+                font-weight: 800;
+                color: var(--dark-blue);
+                flex-grow: 1;
+            }
+
+            .mobile-topbar .topbar-logout {
+                width: 34px;
+                height: 34px;
+                border-radius: 8px;
+                border: 1.5px solid #FECDD3;
+                background: #FFF5F5;
+                color: #E53E3E;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.95rem;
+                text-decoration: none;
+                transition: all 0.2s ease;
+                flex-shrink: 0;
+            }
+
+            .mobile-topbar .topbar-logout:hover {
+                background: #E53E3E;
+                color: #fff;
+                border-color: #E53E3E;
+            }
+
+            /* MOBILE BOTTOM NAV */
+            .mobile-bottomnav {
+                display: none;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: var(--bg-card);
+                border-top: 1px solid var(--border-color);
+                z-index: 1000;
+                justify-content: space-around;
+                align-items: center;
+                padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+            }
+
+            .mobile-bottomnav a {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 3px;
+                text-decoration: none;
+                color: var(--text-muted);
+                font-size: 0.65rem;
+                font-weight: 600;
+                padding: 4px 8px;
+                border-radius: 8px;
+                transition: all 0.2s ease;
+                flex: 1;
+            }
+
+            .mobile-bottomnav a i {
+                font-size: 1.1rem;
+                margin-bottom: 2px;
+            }
+
+            .mobile-bottomnav a.active {
+                color: var(--dark-blue);
+            }
+
+            .mobile-bottomnav a.active i {
+                color: var(--dark-blue);
+            }
+
+            /* Tema Penyelia: Ikon Biru */
+            .mobile-bottomnav a:hover {
+                color: var(--dark-blue);
+            }
+
+            /* MAIN CONTENT */
+            .main-content {
+                margin-left: var(--sidebar-width);
+                padding: 5vh 40px;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+            }
+
+            .container {
+                max-width: 1400px;
+                margin: 0 auto;
+                width: 100%;
+            }
+
+            /* INTRO BOX */
+            .intro-box {
+                background: var(--royal-yellow);
+                /* TEMA PENYELIA: Latar Kuning */
+                color: var(--dark-blue);
+                /* Teks Biru Gelap supaya mudah dibaca */
+                padding: 40px 56px;
+                border-radius: var(--radius-lg);
+                margin-bottom: 30px;
+                position: relative;
+                overflow: hidden;
+                box-shadow: var(--shadow-md);
+            }
+
+            .intro-box::after {
+                content: '';
+                position: absolute;
+                right: -80px;
+                top: -80px;
+                width: 300px;
+                height: 300px;
+                background: var(--dark-blue);
+                /* Aksen Biru */
+                border-radius: 50%;
+                opacity: 0.05;
+                pointer-events: none;
+            }
+
+            .intro-tag {
+                background: var(--dark-blue);
+                color: var(--royal-yellow);
+                /* Tag Biru */
+                padding: 5px 14px;
+                border-radius: var(--radius-pill);
+                font-size: 0.8rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                display: inline-block;
+                margin-bottom: 12px;
+            }
+
+            .intro-box h2 {
+                font-size: 2.6rem;
+                font-weight: 800;
+                line-height: 1.1;
+                margin-bottom: 18px;
+                letter-spacing: -0.5px;
+                color: var(--dark-blue);
+            }
+
+            .intro-scrollable {
+                max-height: 55vh;
+                overflow-y: auto;
+                padding-right: 15px;
+            }
+
+            .intro-scrollable::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            .intro-scrollable::-webkit-scrollbar-track {
+                background: rgba(10, 37, 64, 0.05);
+                border-radius: 10px;
+            }
+
+            .intro-scrollable::-webkit-scrollbar-thumb {
+                background: var(--dark-blue);
+                border-radius: 10px;
+            }
+
+            .intro-box p {
+                font-size: 1rem;
+                color: rgba(10, 37, 64, 0.85);
+                margin-bottom: 15px;
+                text-align: justify;
+            }
+
+            .intro-list {
+                list-style: none;
+                margin: 15px 0;
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 10px;
+                background: rgba(10, 37, 64, 0.05);
+                padding: 15px 20px;
+                border-radius: 12px;
+                border: 1px solid rgba(10, 37, 64, 0.1);
+            }
+
+            .intro-list li {
+                color: var(--dark-blue);
+                font-size: 0.95rem;
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .intro-list li i {
+                color: var(--dark-blue);
+                margin-top: 3px;
+            }
+
+            /* QUICK LINKS GRID */
+            .quick-links-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 20px;
+                width: 100%;
+                padding-bottom: 40px;
+            }
+
+            .quick-link-card {
+                background: var(--bg-card);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+                padding: 20px 24px;
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                text-decoration: none;
+                color: var(--dark-blue);
+                font-weight: 700;
+                font-size: 1.05rem;
+                box-shadow: var(--shadow-sm);
+                transition: all 0.3s ease;
+            }
+
+            .quick-link-card:hover {
+                border-color: var(--dark-blue);
+                transform: translateY(-5px);
+                box-shadow: var(--shadow-md);
+            }
+
+            .quick-link-card i {
+                font-size: 1.5rem;
+                color: var(--dark-blue);
+                width: 35px;
+                text-align: center;
+                transition: transform 0.3s ease;
+            }
+
+            .quick-link-card:hover i {
+                transform: scale(1.1);
+            }
+
+            /* RESPONSIVE */
+            @media (max-width: 1024px) and (min-width: 769px) {
+                .sidebar {
+                    width: 80px;
+                    padding: 20px 0;
+                    align-items: center;
+                    overflow-x: hidden;
+                }
+
+                .brand h1,
+                .user-card,
+                .menu-title span,
+                .nav-dropdown i.arrow,
+                .submenu,
+                .copyright {
+                    display: none;
+                }
+
+                .brand-icon {
+                    margin: 0;
+                }
+
+                .nav-dropdown summary,
+                .nav-single {
+                    padding: 15px;
+                    justify-content: center;
+                }
+
+                .nav-dropdown summary .menu-title,
+                .nav-single .menu-title {
+                    justify-content: center;
+                }
+
+                .nav-dropdown summary i.main-icon,
+                .nav-single i.main-icon {
+                    margin: 0;
+                    font-size: 1.4rem;
+                }
+
+                .logout-btn span {
+                    display: none;
+                }
+
+                .logout-btn {
+                    justify-content: center;
+                    padding: 12px;
+                    margin-top: 8px;
+                    width: auto;
+                }
+
+                .sidebar-footer {
+                    padding: 10px 10px 0;
+                }
+
+                .main-content {
+                    margin-left: 80px;
+                    padding: 30px;
+                    justify-content: flex-start;
+                    padding-top: 40px;
+                }
+
+                .intro-scrollable {
+                    max-height: none;
+                    overflow-y: visible;
+                }
+
+                .quick-links-grid {
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .intro-list {
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .intro-box {
+                    padding: 30px 36px;
+                }
+
+                .intro-box h2 {
+                    font-size: 2rem;
+                }
+            }
+
+            @media (max-width: 768px) {
+                body {
+                    overflow-y: auto;
+                }
+
+                .sidebar {
+                    display: none;
+                }
+
+                .mobile-topbar {
+                    display: flex;
+                }
+
+                .mobile-bottomnav {
+                    display: flex;
+                }
+
+                .main-content {
+                    margin-left: 0;
+                    padding: 72px 16px 80px;
+                    min-height: 100vh;
+                    justify-content: flex-start;
+                }
+
+                .intro-box {
+                    padding: 24px 20px;
+                    border-radius: 12px;
+                    margin-bottom: 20px;
+                }
+
+                .intro-box h2 {
+                    font-size: 1.7rem;
+                    margin-bottom: 12px;
+                }
+
+                .intro-tag {
+                    font-size: 0.7rem;
+                    padding: 4px 10px;
+                    margin-bottom: 8px;
+                }
+
+                .intro-box p {
+                    font-size: 0.88rem;
+                }
+
+                .intro-scrollable {
+                    max-height: none;
+                    overflow-y: visible;
+                    padding-right: 0;
+                }
+
+                .intro-list {
+                    grid-template-columns: 1fr;
+                    padding: 12px 14px;
+                    gap: 8px;
+                }
+
+                .intro-list li {
+                    font-size: 0.85rem;
+                }
+
+                .quick-links-grid {
+                    grid-template-columns: 1fr !important;
+                    gap: 12px;
+                }
+
+                .quick-link-card {
+                    padding: 16px 20px;
+                    font-size: 1rem;
+                }
+
+                .quick-link-card i {
+                    font-size: 1.3rem;
+                }
+            }
+
+            @media (max-width: 360px) {
+                .intro-box h2 {
+                    font-size: 1.4rem;
+                }
+
+                .mobile-bottomnav a {
+                    font-size: 0.55rem;
+                }
+
+                .mobile-bottomnav a i {
+                    font-size: 1rem;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="mobile-topbar">
+            <div class="brand-icon"><i class="fas fa-university"></i></div>
+            <h1>EASYKasturi</h1>
+            <a href="{{$.logoutUrl}}" class="topbar-logout" title="Log Keluar"><i class="fas fa-sign-out-alt"></i></a>
+        </div>
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon"><i class="fas fa-university"></i></div>
+                <h1>EASYKasturi</h1>
+            </div>
+
+            <x-if $="(($user$.attributes.staff)==false)">
+                <div class="user-card" style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:10px;width:100%;">
+                        <div class="user-pic">
+                            <img src="https://studentphotos.unimas.my/{{$.no_matrik}}.jpg"
+                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                                alt="Profile" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fas fa-user" style="display:none;"></span>
+                        </div>
+                        <div class="user-details">
+                            <h4>{{$.nama_penuh}}</h4>
+                            <span>{{$.no_matrik}}</span>
+                        </div>
+                    </div>
+                    <div
+                        style="font-size:0.7rem;color:var(--text-muted);width:100%;border-top:1px solid var(--border-color);padding-top:5px;">
+                        <div style="margin-bottom:2px;"><strong>Kolej:</strong> {{$.kolej}}</div>
+                        <div style="margin-bottom:2px;"><strong>Blok:</strong> {{$.blok_kediaman}}</div>
+                        <div><strong>No. Bilik:</strong> {{$.no_apartmen}}</div>
+                    </div>
+                </div>
+                <x-else />
+                <div class="user-card" style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:10px;width:100%;">
+                        <div class="user-pic">
+                            <img src="https://directory.unimas.my/assets/images/staffpic/{{$.no_staf}}.jpg"
+                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                                alt="Profile" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fas fa-user" style="display:none;"></span>
+                        </div>
+                        <div class="user-details">
+                            <h4>{{$.nama_penuh}}</h4>
+                            <span>{{$.no_staf}}</span>
+                        </div>
+                    </div>
+                    <div
+                        style="font-size:0.7rem;color:var(--text-muted);width:100%;border-top:1px solid var(--border-color);padding-top:5px;">
+                        <div style="margin-bottom:2px;"><strong>PTj:</strong> {{$.ptj}}</div>
+                        <div><strong>Pejabat:</strong> {{$.pejabat}}</div>
+                    </div>
+                </div>
+            </x-if>
+
+            <ul class="nav-links">
+                <li>
+                    <a href="#urus-pengguna" class="nav-single">
+                        <div class="menu-title"><i class="fas fa-users-cog main-icon"></i> <span>Urus Pengguna</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <details class="nav-dropdown">
+                        <summary>
+                            <div class="menu-title"><i class="fas fa-folder-open main-icon"></i> <span>Borang</span>
+                            </div>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </summary>
+                        <ul class="submenu">
+                            <li><a href="#">Aduan kerosakan</a></li>
+                            <li><a href="#">Pendaftaran kolej</a></li>
+                            <li><a href="#">Pertukaran bilik</a></li>
+                            <li><a href="#">Daftar keluar bilik</a></li>
+                            <li><a href="#">Peminjaman fasiliti</a></li>
+                            <li><a href="#">Peminjaman kunci pendua</a></li>
+                            <li><a href="#">Penilaian kafeteria</a></li>
+                            <li><a href="#">Penutupan Sementara kafeteria</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="nav-dropdown">
+                        <summary>
+                            <div class="menu-title"><i class="fas fa-database main-icon"></i> <span>Dataset</span></div>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </summary>
+                        <ul class="submenu">
+                            <li><a href="#">Aduan kerosakan</a></li>
+                            <li><a href="#">Pertukaran bilik</a></li>
+                            <li><a href="#">Peminjaman fasiliti</a></li>
+                            <li><a href="#">Peminjaman kunci pendua</a></li>
+                            <li><a href="#">Penutupan kafeteria</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="nav-dropdown">
+                        <summary>
+                            <div class="menu-title"><i class="fas fa-chart-pie main-icon"></i> <span>Statistik</span>
+                            </div>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </summary>
+                        <ul class="submenu">
+                            <li><a href="#">Aduan kerosakan</a></li>
+                            <li><a href="#">Pendaftaran kolej</a></li>
+                            <li><a href="#">Pertukaran bilik</a></li>
+                            <li><a href="#">Daftar keluar bilik</a></li>
+                            <li><a href="#">Peminjaman fasiliti</a></li>
+                            <li><a href="#">Peminjaman kunci pendua</a></li>
+                            <li><a href="#">Penilaian kafeteria</a></li>
+                            <li><a href="#">Penutupan kafeteria</a></li>
+                        </ul>
+                    </details>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="{{$.logoutUrl}}" class="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Log
+                        Keluar</span></a>
+                <div class="copyright">&copy; 2026 Kolej Kasturi</div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="container">
+                <section id="pengenalan">
+                    <div class="intro-box">
+                        <span class="intro-tag">Pengenalan (Penyelia)</span>
+                        <h2>EASYKasturi</h2>
+                        <div class="intro-scrollable">
+                            <p>Dalam mendepani cabaran teknologi dan peralihan ke Revolusi Perindustrian 4.0 (IR4.0),
+                                Kolej Kasturi telah mengambil langkah dengan mentransformasikan dokumen-dokumen
+                                perkhidmatan yang bersifat fizikal (kertas) kepada dokumen digital seperti:</p>
+                            <ul class="intro-list">
+                                <li><i class="fas fa-check-circle"></i> Aduan kerosakan</li>
+                                <li><i class="fas fa-check-circle"></i> Pendaftaran kolej</li>
+                                <li><i class="fas fa-check-circle"></i> Pertukaran bilik</li>
+                                <li><i class="fas fa-check-circle"></i> Daftar keluar bilik/apartmen</li>
+                                <li><i class="fas fa-check-circle"></i> Peminjaman fasiliti dan kemudahan</li>
+                                <li><i class="fas fa-check-circle"></i> Peminjaman kunci pendua</li>
+                                <li><i class="fas fa-check-circle"></i> Penilaian dan aduan kafeteria</li>
+                                <li><i class="fas fa-check-circle"></i> Penutupan sementara kafeteria</li>
+                                <li><i class="fas fa-check-circle"></i> Pendaftaran pelawat/kontraktor</li>
+                            </ul>
+                            <p>Sistem ini merupakan satu langkah proaktif dalam meningkatkan kualiti perkhidmatan kolej
+                                dan mempercepatkan proses kerja sedia ada. Selain itu, EASYKasturi juga menyahut saranan
+                                kerajaan ke arah tranformasi pendigitalan dalam perkhidmatan awam.</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-links-grid">
+                        <a href="#urus-pengguna" class="quick-link-card"><i class="fas fa-users-cog"></i><span>Urus
+                                Pengguna (Staf Kolej)</span></a>
+                        <a href="#panduan" class="quick-link-card"><i
+                                class="fas fa-book-open"></i><span>Panduan</span></a>
+                        <a href="#jadual" class="quick-link-card"><i class="fas fa-calendar-alt"></i><span>Jadual
+                                Bertugas Felo</span></a>
+                        <a href="#perihal" class="quick-link-card"><i class="fas fa-file-alt"></i><span>Perihal
+                                Borang</span></a>
+                        <a href="#peraturan" class="quick-link-card"><i class="fas fa-gavel"></i><span>Peraturan
+                                Kolej</span></a>
+                        <a href="#staf" class="quick-link-card"><i class="fas fa-users"></i><span>Staf Kolej</span></a>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <nav class="mobile-bottomnav">
+            <a href="#pengenalan" class="active"><i class="fas fa-home"></i> Utama</a>
+            <a href="#urus-pengguna"><i class="fas fa-users-cog"></i> Urus</a>
+            <a href="#borang"><i class="fas fa-folder-open"></i> Borang</a>
+            <a href="#dataset"><i class="fas fa-database"></i> Dataset</a>
+            <a href="#statistik"><i class="fas fa-chart-pie"></i> Statistik</a>
+        </nav>
+    </body>
+
+    <x-else />
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>EASYKasturi | Sistem Pengurusan Kolej Kediaman</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet">
+
+        <style>
+            :root {
+                --sidebar-width: 280px;
+                --bg-body: #F8F9FA;
+                --bg-card: #FFFFFF;
+                --dark-blue: #1a8285;
+                --royal-yellow: #f0f4f8;
+                --yellow-light: #FFF8E1;
+                --text-main: #1a8285;
+                --text-muted: #5C6F84;
+                --border-color: #E6EAF0;
+                --radius-lg: 16px;
+                --radius-pill: 50px;
+                --shadow-sm: 0 4px 12px rgba(10, 37, 64, 0.04);
+                --shadow-md: 0 8px 24px rgba(10, 37, 64, 0.08);
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Manrope', sans-serif;
+                background-color: var(--bg-body);
+                color: var(--text-main);
+                line-height: 1.6;
+                overflow-y: auto;
+            }
+
+            /* SIDEBAR */
+            .sidebar {
+                width: var(--sidebar-width);
+                background: var(--bg-card);
+                padding: 30px 25px;
+                height: 100vh;
+                position: fixed;
+                left: 0;
+                top: 0;
+                display: flex;
+                flex-direction: column;
+                border-right: 1px solid var(--border-color);
+                z-index: 1000;
+                overflow-y: auto;
+            }
+
+            .sidebar::-webkit-scrollbar {
+                width: 4px;
+            }
+
+            .sidebar::-webkit-scrollbar-thumb {
+                background: var(--border-color);
+                border-radius: 10px;
+            }
+
+            .brand {
+                margin-bottom: 30px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            /* TEMA USER: Icon Brand Kuning, Teks Biru */
+            .brand-icon {
+                width: 35px;
+                height: 35px;
+                background: var(--royal-yellow);
+                color: var(--dark-blue);
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.3rem;
+                flex-shrink: 0;
+            }
+
+            .brand h1 {
+                font-size: 1.3rem;
+                font-weight: 800;
+                color: var(--dark-blue);
+                letter-spacing: -0.5px;
+            }
+
+            .user-card {
+                background: var(--bg-body);
+                padding: 12px;
+                border-radius: var(--radius-lg);
+                margin-bottom: 25px;
+                border: 1px solid var(--border-color);
+            }
+
+            /* TEMA USER: Profil Bulat Biru */
+            .user-pic {
+                width: 40px;
+                height: 40px;
+                background: var(--dark-blue);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.1rem;
+                color: white;
+                overflow: hidden;
+                flex-shrink: 0;
+            }
+
+            .user-details h4 {
+                font-size: 0.85rem;
+                font-weight: 700;
+                margin-bottom: 2px;
+                color: var(--dark-blue);
+            }
+
+            .user-details span {
+                font-size: 0.7rem;
+                color: var(--text-muted);
+            }
+
+            /* SIDEBAR NAV DROPDOWNS */
+            .nav-links {
+                list-style: none;
+                flex-grow: 1;
+            }
+
+            .nav-links li {
+                margin-bottom: 5px;
+            }
+
+            .nav-dropdown summary {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 10px 15px;
+                border-radius: 10px;
+                color: var(--text-muted);
+                font-weight: 600;
+                font-size: 0.9rem;
+                transition: all 0.3s ease;
+                border: 2px solid transparent;
+                cursor: pointer;
+                list-style: none;
+            }
+
+            .nav-dropdown summary::-webkit-details-marker {
+                display: none;
+            }
+
+            .nav-dropdown summary .menu-title {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .nav-dropdown summary i.main-icon {
+                font-size: 1rem;
+                width: 20px;
+                text-align: center;
+                transition: color 0.3s ease;
+            }
+
+            .nav-dropdown summary i.arrow {
+                font-size: 0.75rem;
+                transition: transform 0.3s ease;
+                opacity: 0.7;
+            }
+
+            /* TEMA USER: Hover Nav Kuning */
+            .nav-dropdown summary:hover {
+                border-color: var(--royal-yellow);
+                color: var(--dark-blue);
+                transform: translateX(5px);
+            }
+
+            .nav-dropdown summary:hover i.main-icon {
+                color: var(--royal-yellow);
+            }
+
+            .nav-dropdown[open] summary {
+                color: var(--dark-blue);
+                border-color: var(--border-color);
+            }
+
+            .nav-dropdown[open] summary i.main-icon {
+                color: var(--royal-yellow);
+            }
+
+            .nav-dropdown[open] summary i.arrow {
+                transform: rotate(180deg);
+            }
+
+            .submenu {
+                list-style: none;
+                padding: 5px 0 10px 45px;
+            }
+
+            .submenu li {
+                margin-bottom: 2px;
+            }
+
+            .submenu a {
+                display: block;
+                padding: 6px 10px;
+                color: var(--text-muted);
+                text-decoration: none;
+                font-size: 0.8rem;
+                font-weight: 500;
+                border-radius: 8px;
+                transition: all 0.2s ease;
+            }
+
+            .submenu a:hover {
+                color: var(--dark-blue);
+                background: var(--yellow-light);
+                transform: translateX(3px);
+            }
+
+            /* LOGOUT BUTTON */
+            .logout-btn {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 11px 15px;
+                border-radius: 10px;
+                border: 2px solid #FECDD3;
+                background: #FFF5F5;
+                color: #E53E3E;
+                font-family: 'Manrope', sans-serif;
+                font-weight: 700;
+                font-size: 0.9rem;
+                cursor: pointer;
+                width: 100%;
+                margin-top: 12px;
+                transition: all 0.25s ease;
+                text-decoration: none;
+            }
+
+            .logout-btn i {
+                font-size: 1rem;
+                width: 20px;
+                text-align: center;
+            }
+
+            .logout-btn:hover {
+                background: #E53E3E;
+                border-color: #E53E3E;
+                color: #fff;
+                transform: translateX(5px);
+            }
+
+            .sidebar-footer {
+                margin-top: auto;
+                padding-top: 15px;
+                border-top: 1px solid var(--border-color);
+            }
+
+            .copyright {
+                font-size: 0.7rem;
+                color: var(--text-muted);
+                text-align: center;
+                margin-top: 12px;
+            }
+
+            /* MOBILE TOP BAR */
+            .mobile-topbar {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 56px;
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border-color);
+                z-index: 1000;
+                align-items: center;
+                padding: 0 16px;
+                gap: 10px;
+            }
+
+            .mobile-topbar .brand-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 1rem;
+                border-radius: 8px;
+            }
+
+            .mobile-topbar h1 {
+                font-size: 1.1rem;
+                font-weight: 800;
+                color: var(--dark-blue);
+                flex-grow: 1;
+            }
+
+            .mobile-topbar .topbar-logout {
+                width: 34px;
+                height: 34px;
+                border-radius: 8px;
+                border: 1.5px solid #FECDD3;
+                background: #FFF5F5;
+                color: #E53E3E;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.95rem;
+                text-decoration: none;
+                transition: all 0.2s ease;
+                flex-shrink: 0;
+            }
+
+            .mobile-topbar .topbar-logout:hover {
+                background: #E53E3E;
+                color: #fff;
+                border-color: #E53E3E;
+            }
+
+            /* MOBILE BOTTOM NAV */
+            .mobile-bottomnav {
+                display: none;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: var(--bg-card);
+                border-top: 1px solid var(--border-color);
+                z-index: 1000;
+                justify-content: space-around;
+                align-items: center;
+                padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+            }
+
+            .mobile-bottomnav a {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 3px;
+                text-decoration: none;
+                color: var(--text-muted);
+                font-size: 0.65rem;
+                font-weight: 600;
+                padding: 4px 8px;
+                border-radius: 8px;
+                transition: all 0.2s ease;
+                flex: 1;
+            }
+
+            .mobile-bottomnav a i {
+                font-size: 1.1rem;
+                margin-bottom: 2px;
+            }
+
+            .mobile-bottomnav a.active {
+                color: var(--dark-blue);
+            }
+
+            .mobile-bottomnav a.active i {
+                color: var(--royal-yellow);
+            }
+
+            .mobile-bottomnav a:hover {
+                color: var(--dark-blue);
+            }
+
+            /* MAIN CONTENT */
+            .main-content {
+                margin-left: var(--sidebar-width);
+                padding: 5vh 40px;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+            }
+
+            .container {
+                max-width: 1400px;
+                margin: 0 auto;
+                width: 100%;
+            }
+
+            /* INTRO BOX */
+            .intro-box {
+                background: var(--dark-blue);
+                color: white;
+                padding: 40px 56px;
+                border-radius: var(--radius-lg);
+                margin-bottom: 30px;
+                position: relative;
+                overflow: hidden;
+                box-shadow: var(--shadow-md);
+            }
+
+            .intro-box::after {
+                content: '';
+                position: absolute;
+                right: -80px;
+                top: -80px;
+                width: 300px;
+                height: 300px;
+                background: var(--royal-yellow);
+                border-radius: 50%;
+                opacity: 0.05;
+                pointer-events: none;
+            }
+
+            .intro-tag {
+                background: var(--royal-yellow);
+                color: var(--dark-blue);
+                padding: 5px 14px;
+                border-radius: var(--radius-pill);
+                font-size: 0.8rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                display: inline-block;
+                margin-bottom: 12px;
+            }
+
+            .intro-box h2 {
+                font-size: 2.6rem;
+                font-weight: 800;
+                line-height: 1.1;
+                margin-bottom: 18px;
+                letter-spacing: -0.5px;
+            }
+
+            .intro-scrollable {
+                max-height: 55vh;
+                overflow-y: auto;
+                padding-right: 15px;
+            }
+
+            .intro-scrollable::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            .intro-scrollable::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 10px;
+            }
+
+            .intro-scrollable::-webkit-scrollbar-thumb {
+                background: var(--royal-yellow);
+                border-radius: 10px;
+            }
+
+            .intro-box p {
+                font-size: 1rem;
+                color: rgba(255, 255, 255, 0.85);
+                margin-bottom: 15px;
+                text-align: justify;
+            }
+
+            .intro-list {
+                list-style: none;
+                margin: 15px 0;
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 10px;
+                background: rgba(255, 255, 255, 0.05);
+                padding: 15px 20px;
+                border-radius: 12px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .intro-list li {
+                color: #fff;
+                font-size: 0.95rem;
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .intro-list li i {
+                color: var(--royal-yellow);
+                margin-top: 3px;
+            }
+
+            /* QUICK LINKS GRID */
+            .quick-links-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 20px;
+                width: 100%;
+                padding-bottom: 40px;
+            }
+
+            .quick-link-card {
+                background: var(--bg-card);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+                padding: 20px 24px;
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                text-decoration: none;
+                color: var(--dark-blue);
+                font-weight: 700;
+                font-size: 1.05rem;
+                box-shadow: var(--shadow-sm);
+                transition: all 0.3s ease;
+            }
+
+            .quick-link-card:hover {
+                border-color: var(--royal-yellow);
+                transform: translateY(-5px);
+                box-shadow: var(--shadow-md);
+            }
+
+            .quick-link-card i {
+                font-size: 1.5rem;
+                color: var(--royal-yellow);
+                width: 35px;
+                text-align: center;
+                transition: transform 0.3s ease;
+            }
+
+            .quick-link-card:hover i {
+                transform: scale(1.1);
+            }
+
+            /* RESPONSIVE */
+            @media (max-width: 1024px) and (min-width: 769px) {
+                .sidebar {
+                    width: 80px;
+                    padding: 20px 0;
+                    align-items: center;
+                    overflow-x: hidden;
+                }
+
+                .brand h1,
+                .user-card,
+                .menu-title span,
+                .nav-dropdown i.arrow,
+                .submenu,
+                .copyright {
+                    display: none;
+                }
+
+                .brand-icon {
+                    margin: 0;
+                }
+
+                .nav-dropdown summary {
+                    padding: 15px;
+                    justify-content: center;
+                }
+
+                .nav-dropdown summary .menu-title {
+                    justify-content: center;
+                }
+
+                .nav-dropdown summary i.main-icon {
+                    margin: 0;
+                    font-size: 1.4rem;
+                }
+
+                .logout-btn span {
+                    display: none;
+                }
+
+                .logout-btn {
+                    justify-content: center;
+                    padding: 12px;
+                    margin-top: 8px;
+                    width: auto;
+                }
+
+                .sidebar-footer {
+                    padding: 10px 10px 0;
+                }
+
+                .main-content {
+                    margin-left: 80px;
+                    padding: 30px;
+                    justify-content: flex-start;
+                    padding-top: 40px;
+                }
+
+                .intro-scrollable {
+                    max-height: none;
+                    overflow-y: visible;
+                }
+
+                .quick-links-grid {
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .intro-list {
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .intro-box {
+                    padding: 30px 36px;
+                }
+
+                .intro-box h2 {
+                    font-size: 2rem;
+                }
+            }
+
+            @media (max-width: 768px) {
+                body {
+                    overflow-y: auto;
+                }
+
+                .sidebar {
+                    display: none;
+                }
+
+                .mobile-topbar {
+                    display: flex;
+                }
+
+                .mobile-bottomnav {
+                    display: flex;
+                }
+
+                .main-content {
+                    margin-left: 0;
+                    padding: 72px 16px 80px;
+                    min-height: 100vh;
+                    justify-content: flex-start;
+                }
+
+                .intro-box {
+                    padding: 24px 20px;
+                    border-radius: 12px;
+                    margin-bottom: 20px;
+                }
+
+                .intro-box h2 {
+                    font-size: 1.7rem;
+                    margin-bottom: 12px;
+                }
+
+                .intro-tag {
+                    font-size: 0.7rem;
+                    padding: 4px 10px;
+                    margin-bottom: 8px;
+                }
+
+                .intro-box p {
+                    font-size: 0.88rem;
+                }
+
+                .intro-scrollable {
+                    max-height: none;
+                    overflow-y: visible;
+                    padding-right: 0;
+                }
+
+                .intro-list {
+                    grid-template-columns: 1fr;
+                    padding: 12px 14px;
+                    gap: 8px;
+                }
+
+                .intro-list li {
+                    font-size: 0.85rem;
+                }
+
+                .quick-links-grid {
+                    grid-template-columns: 1fr !important;
+                    gap: 12px;
+                }
+
+                .quick-link-card {
+                    padding: 16px 20px;
+                    font-size: 1rem;
+                }
+
+                .quick-link-card i {
+                    font-size: 1.3rem;
+                }
+            }
+
+            @media (max-width: 360px) {
+                .intro-box h2 {
+                    font-size: 1.4rem;
+                }
+
+                .mobile-bottomnav a {
+                    font-size: 0.55rem;
+                }
+
+                .mobile-bottomnav a i {
+                    font-size: 1rem;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="mobile-topbar">
+            <div class="brand-icon"><i class="fas fa-university"></i></div>
+            <h1>EASYKasturi</h1>
+            <a href="{{$.logoutUrl}}" class="topbar-logout" title="Log Keluar"><i class="fas fa-sign-out-alt"></i></a>
+        </div>
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon"><i class="fas fa-university"></i></div>
+                <h1>EASYKasturi</h1>
+            </div>
+
+            <x-if $="(($user$.attributes.staff)==false)">
+                <div class="user-card" style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:10px;width:100%;">
+                        <div class="user-pic">
+                            <img src="https://studentphotos.unimas.my/{{$.no_matrik}}.jpg"
+                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                                alt="Profile" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fas fa-user" style="display:none;"></span>
+                        </div>
+                        <div class="user-details">
+                            <h4>{{$.nama_penuh}}</h4>
+                            <span>{{$.no_matrik}}</span>
+                        </div>
+                    </div>
+                    <div
+                        style="font-size:0.7rem;color:var(--text-muted);width:100%;border-top:1px solid var(--border-color);padding-top:5px;">
+                        <div style="margin-bottom:2px;"><strong>Kolej:</strong> {{$.kolej}}</div>
+                        <div style="margin-bottom:2px;"><strong>Blok:</strong> {{$.blok_kediaman}}</div>
+                        <div><strong>No. Bilik:</strong> {{$.no_apartmen}}</div>
+                    </div>
+                </div>
+                <x-else />
+                <div class="user-card" style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:10px;width:100%;">
+                        <div class="user-pic">
+                            <img src="https://directory.unimas.my/assets/images/staffpic/{{$.no_staf}}.jpg"
+                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                                alt="Profile" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fas fa-user" style="display:none;"></span>
+                        </div>
+                        <div class="user-details">
+                            <h4>{{$.nama_penuh}}</h4>
+                            <span>{{$.no_staf}}</span>
+                        </div>
+                    </div>
+                    <div
+                        style="font-size:0.7rem;color:var(--text-muted);width:100%;border-top:1px solid var(--border-color);padding-top:5px;">
+                        <div style="margin-bottom:2px;"><strong>PTj:</strong> {{$.ptj}}</div>
+                        <div><strong>Pejabat:</strong> {{$.pejabat}}</div>
+                    </div>
+                </div>
+            </x-if>
+
+            <ul class="nav-links">
+                <li>
+                    <details class="nav-dropdown">
+                        <summary>
+                            <div class="menu-title"><i class="fas fa-folder-open main-icon"></i> <span>Borang</span>
+                            </div>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </summary>
+                        <ul class="submenu">
+                            <li><a href="#">Aduan kerosakan</a></li>
+                            <li><a href="#">Pendaftaran kolej</a></li>
+                            <li><a href="#">Pertukaran bilik</a></li>
+                            <li><a href="#">Daftar keluar bilik</a></li>
+                            <li><a href="#">Peminjaman fasiliti</a></li>
+                            <li><a href="#">Peminjaman kunci pendua</a></li>
+                            <li><a href="#">Penilaian kafeteria</a></li>
+                            <li><a href="#">Penutupan kafeteria</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="nav-dropdown">
+                        <summary>
+                            <div class="menu-title"><i class="fas fa-database main-icon"></i> <span>Dataset</span></div>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </summary>
+                        <ul class="submenu">
+                            <li><a href="#">Aduan kerosakan</a></li>
+                            <li><a href="#">Pertukaran bilik</a></li>
+                            <li><a href="#">Peminjaman fasiliti</a></li>
+                            <li><a href="#">Peminjaman kunci pendua</a></li>
+                            <li><a href="#">Penutupan kafeteria</a></li>
+                        </ul>
+                    </details>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="{{$.logoutUrl}}" class="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Log
+                        Keluar</span></a>
+                <div class="copyright">&copy; 2026 Kolej Kasturi</div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="container">
+                <section id="pengenalan">
+                    <div class="intro-box">
+                        <span class="intro-tag">Pengenalan</span>
+                        <h2>EASYKasturi</h2>
+                        <div class="intro-scrollable">
+                            <p>Dalam mendepani cabaran teknologi dan peralihan ke Revolusi Perindustrian 4.0 (IR4.0),
+                                Kolej Kasturi telah mengambil langkah dengan mentransformasikan dokumen-dokumen
+                                perkhidmatan yang bersifat fizikal (kertas) kepada dokumen digital seperti:</p>
+                            <ul class="intro-list">
+                                <li><i class="fas fa-check-circle"></i> Aduan kerosakan</li>
+                                <li><i class="fas fa-check-circle"></i> Pendaftaran kolej</li>
+                                <li><i class="fas fa-check-circle"></i> Pertukaran bilik</li>
+                                <li><i class="fas fa-check-circle"></i> Daftar keluar bilik/apartmen</li>
+                                <li><i class="fas fa-check-circle"></i> Peminjaman fasiliti dan kemudahan</li>
+                                <li><i class="fas fa-check-circle"></i> Peminjaman kunci pendua</li>
+                                <li><i class="fas fa-check-circle"></i> Penilaian dan aduan kafeteria</li>
+                                <li><i class="fas fa-check-circle"></i> Penutupan sementara kafeteria</li>
+                                <li><i class="fas fa-check-circle"></i> Pendaftaran pelawat/kontraktor</li>
+                            </ul>
+                            <p>Sistem ini merupakan satu langkah proaktif dalam meningkatkan kualiti perkhidmatan kolej
+                                dan mempercepatkan proses kerja sedia ada. Selain itu, EASYKasturi juga menyahut saranan
+                                kerajaan ke arah tranformasi pendigitalan dalam perkhidmatan awam.</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-links-grid">
+                        <a href="#panduan" class="quick-link-card"><i
+                                class="fas fa-book-open"></i><span>Panduan</span></a>
+                        <a href="#jadual" class="quick-link-card"><i class="fas fa-calendar-alt"></i><span>Jadual
+                                Bertugas Felo</span></a>
+                        <a href="#perihal" class="quick-link-card"><i class="fas fa-file-alt"></i><span>Perihal
+                                Borang</span></a>
+                        <a href="#peraturan" class="quick-link-card"><i class="fas fa-gavel"></i><span>Peraturan
+                                Kolej</span></a>
+                        <a href="#staf" class="quick-link-card"><i class="fas fa-users"></i><span>Staf Kolej</span></a>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <nav class="mobile-bottomnav">
+            <a href="#pengenalan" class="active"><i class="fas fa-home"></i> Utama</a>
+            <a href="#borang"><i class="fas fa-folder-open"></i> Borang</a>
+            <a href="#dataset"><i class="fas fa-database"></i> Dataset</a>
+        </nav>
+    </body>
+</x-if>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const sidebarDropdowns = document.querySelectorAll(".nav-dropdown");
+        sidebarDropdowns.forEach(dropdown => {
+            dropdown.addEventListener("toggle", function () {
+                if (this.open) {
+                    sidebarDropdowns.forEach(other => {
+                        if (other !== this) other.removeAttribute("open");
+                    });
+                }
+            });
+        });
+    });
+</script>
+
+</html>

@@ -1,0 +1,262 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    /* Variabel Warna Tema — Neo-Brutal */
+    :root {
+        --dark-blue: #0A2540;
+        --royal-yellow: #FFC107;
+        --card-dark-blue: #0A2540;
+        --card-royal-yellow: #FFC107;
+        --card-text-main: #0A2540;
+        --card-text-muted: #3D5166;
+        --card-border: #0A2540;
+        --card-bg: #FFFFFF;
+        --card-yellow-light: #FFF4C2;
+        --card-yellow-tint: #FEF9E7;
+        --border-brutal: 3px solid #0A2540;
+        --shadow-brutal: 4px 4px 0 #0A2540;
+        --shadow-hover: 6px 6px 0 #0A2540;
+        --radius-lg: 6px;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: transparent;
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .profile-card-container {
+        width: 100%;
+        max-width: 380px;
+        background: var(--card-bg);
+        border: var(--border-brutal);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-brutal);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .profile-card-container:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .theme-student .profile-sidebar {
+        background-color: var(--card-dark-blue);
+        color: #FFFFFF;
+    }
+
+    .theme-staff .profile-sidebar {
+        background-color: var(--card-royal-yellow);
+        color: var(--card-dark-blue);
+    }
+
+    .profile-sidebar {
+        background-color: var(--card-dark-blue);
+        padding: 30px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        border-bottom: var(--border-brutal);
+    }
+
+    .profile-pic-wrapper {
+        width: 120px;
+        height: 120px;
+        background: var(--card-yellow-light);
+        border: 3px solid var(--card-royal-yellow);
+        box-shadow: 3px 3px 0 var(--card-royal-yellow);
+        border-radius: var(--radius-lg);
+        margin-bottom: 16px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .profile-pic-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .profile-badge {
+        display: inline-block;
+        background-color: var(--card-royal-yellow);
+        color: var(--card-dark-blue);
+        padding: 6px 16px;
+        border: 2px solid var(--card-border);
+        border-radius: var(--radius-lg);
+        box-shadow: 2px 2px 0 var(--card-border);
+        font-weight: 800;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .profile-details {
+        padding: 22px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .detail-item {
+        background-color: var(--card-yellow-light);
+        border: 2px solid var(--card-border);
+        border-radius: var(--radius-lg);
+        box-shadow: 2px 2px 0 var(--card-border);
+        padding: 10px 14px;
+        transition: transform 0.12s ease;
+    }
+
+    .detail-item:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 3px 3px 0 var(--card-border);
+    }
+
+    .detail-item.full-width,
+    .full-width {
+        grid-column: 1 / -1;
+    }
+
+    .detail-label {
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: var(--card-text-muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 4px;
+        letter-spacing: 0.4px;
+    }
+
+    .detail-label i {
+        color: var(--card-dark-blue);
+    }
+
+    .detail-value {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--card-dark-blue);
+        word-break: break-word;
+    }
+</style>
+
+<x-if $="($.pekerjaan=='Pelajar')">
+    <div class="profile-card-container theme-student">
+        <div class="profile-sidebar">
+            <div class="profile-pic-wrapper">
+                <img loading="lazy" src="https://studentphotos.unimas.my/{{$.no_matrik_staf}}.jpg" onerror="this.onerror=null; this.src='/assets/img/placeholder-128.png'" alt="Gambar Pelajar">
+            </div>
+            <div class="profile-badge">Pelajar</div>
+        </div>
+
+        <div class="profile-details">
+            <div class="detail-item full-width">
+                <div class="detail-label"><i class="fas fa-user"></i> Nama</div>
+                <div class="detail-value">{{$.nama_penuh}}</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-id-card"></i> No. Matrik</div>
+                <div class="detail-value">{{$.no_matrik_staf}}</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-venus-mars"></i> Jantina</div>
+                <div class="detail-value">{{$.jantina}}</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-phone"></i> No. Telefon</div>
+                <div class="detail-value">{{$.no_telefon}}</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-envelope"></i> E-mel</div>
+                <div class="detail-value">{{$.e_mel}}</div>
+            </div>
+            
+            <div class="detail-item full-width">
+                <div class="detail-label"><i class="fas fa-graduation-cap"></i> Fakulti</div>
+                <div class="detail-value">{{$.fakulti}}</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-building"></i> Kolej</div>
+                <div class="detail-value">{{$.kolej}}</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-cube"></i> Blok Kediaman</div>
+                <div class="detail-value">{{$.blok_kediaman}}</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-door-open"></i> No. Bilik / Apartmen</div>
+                <div class="detail-value">{{$.no_bilik}}</div>
+            </div>
+        </div>
+    </div>
+
+<x-else/>
+    <div class="profile-card-container theme-staff">
+        <div class="profile-sidebar">
+            <div class="profile-pic-wrapper">
+                <img loading="lazy" src="https://directory.unimas.my/assets/images/staffpic/{{$.no_matrik_staf}}.jpg" onerror="this.onerror=null; this.src='/assets/img/placeholder-128.png'" alt="Gambar Staf">
+            </div>
+            <div class="profile-badge">Staf</div>
+        </div>
+
+        <div class="profile-details">
+            <div class="detail-item full-width">
+                <div class="detail-label"><i class="fas fa-user"></i> Nama</div>
+                <div class="detail-value">{{$.nama_penuh}}</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-id-badge"></i> No. Staf</div>
+                <div class="detail-value">{{$.no_matrik_staf}}</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-venus-mars"></i> Jantina</div>
+                <div class="detail-value">{{$.jantina}}</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-phone"></i> No. Telefon</div>
+                <div class="detail-value">{{$.no_telefon}}</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-envelope"></i> E-mel</div>
+                <div class="detail-value">{{$.e_mel}}</div>
+            </div>
+            
+            <div class="detail-item full-width">
+                <div class="detail-label"><i class="fas fa-briefcase"></i> PTj</div>
+                <div class="detail-value">{{$.ptj}}</div>
+            </div>
+            
+            <div class="detail-item full-width">
+                <div class="detail-label"><i class="fas fa-map-marker-alt"></i> Pejabat</div>
+                <div class="detail-value">{{$.pejabat}}</div>
+            </div>
+        </div>
+    </div>
+</x-if>

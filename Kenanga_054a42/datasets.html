@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<x-if $="$user$.groups['3049'] || $user$.groups['3181'] || $user$.groups['4057'] || $user$.groups['4480']">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>EASYKenanga | Sistem Pengurusan Kolej Kediaman (Penyelia)</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+            rel="stylesheet">
+
+        <style>
+
+            :root {
+                --sidebar-width: 280px;
+                --topnav-height: 64px;
+                --bg-body: #E7F2EE;
+                --bg-card: #F7FFFC;
+                --dark-blue: #054A42;
+                --royal-yellow: #F7FFFC;
+                --yellow-light: #E7F2EE;
+                --text-main: #F7FFFC;
+                --text-muted: #7CB9AE;
+                --border-color: rgba(124,185,174,0.45);
+                --border-brutal: 1px solid rgba(5,74,66,0.35);
+                --radius-lg: 3px;
+                --radius-pill: 2px;
+                --shadow-sm: none;
+                --shadow-md: none;
+                --shadow-brutal: none;
+                --ink: #054A42;
+                --deep: #032E29;
+                --mint: #7CB9AE;
+                --hl: #B8F3C8;
+                --paper: #E7F2EE;
+                --white: #F7FFFC;
+                --muted: #3D6B64;
+                --chrome: #032E29;
+                
+            }
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            body {
+                font-family: 'IBM Plex Sans', sans-serif;
+                background-color: var(--bg-body);
+                background-image: repeating-linear-gradient(0deg, rgba(5,74,66,0.10) 0, rgba(5,74,66,0.10) 1px, transparent 1px, transparent 24px),repeating-linear-gradient(90deg, rgba(5,74,66,0.10) 0, rgba(5,74,66,0.10) 1px, transparent 1px, transparent 24px);
+                color: #054A42;
+                line-height: 1.6;
+                overflow-y: auto;
+                min-height: 100vh;
+            }
+    
+            .sidebar {
+                width: var(--sidebar-width);
+                background: #032E29;
+                padding: 28px 22px;
+                height: 100vh;
+                position: fixed;
+                left: 0; top: 0;
+                display: flex;
+                flex-direction: column;
+                border-right: 1px solid rgba(5,74,66,0.35);
+                box-shadow: 1px 0 0 rgba(5,74,66,0.18);
+                z-index: 1000;
+                overflow-y: auto;
+            }
+            .sidebar::-webkit-scrollbar { width: 6px; }
+            .sidebar::-webkit-scrollbar-thumb { background: #7CB9AE; border-radius: 0; }
+            .brand { margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
+            .brand-icon {
+                width: 36px; height: 36px;
+                background: #F7FFFC;
+                color: #032E29;
+                border-radius: 2px;
+                border: 1px solid rgba(5,74,66,0.35);
+                box-shadow: none;
+                display: flex; align-items: center; justify-content: center;
+                font-size: 1.05rem;
+                flex-shrink: 0;
+            }
+            .brand h1 {
+                font-size: 1.05rem; font-weight: 600; color: #F7FFFC;
+                letter-spacing: 0.08em; text-transform: uppercase;
+                font-family: 'IBM Plex Sans', sans-serif;
+            }
+            .user-card {
+                background: linear-gradient(#054A42,#054A42) 0 0 / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 0 0 / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 100% 0 / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 100% 0 / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 0 100% / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 0 100% / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 100% 100% / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 100% 100% / 1px 10px no-repeat, transparent;
+                background-color: rgba(247,255,252,0.04);
+                padding: 12px;
+                border-radius: 3px;
+                margin-bottom: 22px;
+                border: 1px solid rgba(5,74,66,0.35);
+                box-shadow: none;
+            }
+            .user-pic {
+                width: 40px; height: 40px;
+                background: #F7FFFC;
+                border-radius: 2px;
+                border: 1px solid rgba(5,74,66,0.35);
+                display: flex; align-items: center; justify-content: center;
+                font-size: 1.1rem; color: #054A42;
+                overflow: hidden; flex-shrink: 0;
+            }
+            .user-details h4 {
+                font-size: 0.82rem; font-weight: 600; margin-bottom: 2px; color: #F7FFFC;
+            }
+            .user-details span {
+                font-size: 0.68rem; color: #7CB9AE;
+                font-family: 'IBM Plex Mono', monospace;
+                letter-spacing: 0.06em;
+            }
+            .nav-links { list-style: none; flex-grow: 1; }
+            .nav-links li { margin-bottom: 4px; }
+            .nav-dropdown summary,
+            .nav-single,
+            .nav-links > li > a {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 9px 12px 9px 14px;
+                border-radius: 2px;
+                color: #7CB9AE;
+                font-weight: 500;
+                font-size: 0.72rem;
+                font-family: 'IBM Plex Mono', monospace;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+                border: 1px solid transparent;
+                border-left: 2px solid transparent;
+                cursor: pointer;
+                list-style: none;
+                background: transparent;
+                text-decoration: none;
+            }
+            .nav-dropdown summary::-webkit-details-marker { display: none; }
+            .nav-dropdown summary .menu-title,
+            .nav-single .menu-title {
+                display: flex; align-items: center; gap: 10px;
+            }
+            .nav-dropdown summary i.main-icon,
+            .nav-single i.main-icon,
+            .nav-links > li > a i {
+                font-size: 0.95rem; width: 18px; text-align: center; transition: color 0.12s ease;
+            }
+            .nav-dropdown summary i.arrow {
+                font-size: 0.65rem; transition: transform 0.2s ease; opacity: 0.7;
+            }
+            .nav-dropdown summary:hover,
+            .nav-single:hover,
+            .nav-links > li > a:hover {
+                border-color: transparent;
+                border-left-color: #B8F3C8;
+                color: #F7FFFC;
+                background: rgba(184,243,200,0.08);
+                transform: none;
+            }
+            .nav-dropdown summary:hover i.main-icon,
+            .nav-single:hover i.main-icon,
+            .nav-links > li > a:hover i { color: #F7FFFC; }
+            .nav-dropdown[open] summary,
+            .nav-links a.active {
+                color: #032E29;
+                border-color: rgba(5,74,66,0.35);
+                border-left-color: #054A42;
+                background: #F7FFFC;
+                box-shadow: none;
+            }
+            .nav-dropdown[open] summary i.main-icon,
+            .nav-links a.active i { color: #032E29; }
+            .nav-dropdown[open] summary i.arrow { transform: rotate(180deg); }
+            .submenu { list-style: none; padding: 4px 0 8px 36px; }
+            .submenu li { margin-bottom: 2px; }
+            .submenu a {
+                display: block;
+                padding: 5px 8px;
+                color: #7CB9AE;
+                text-decoration: none;
+                font-size: 0.72rem;
+                font-weight: 400;
+                font-family: 'IBM Plex Sans', sans-serif;
+                letter-spacing: 0;
+                text-transform: none;
+                border-radius: 2px;
+                border: 1px dashed transparent;
+                transition: all 0.12s ease;
+            }
+            .submenu a:hover {
+                color: #054A42;
+                background: #B8F3C8;
+                border-color: rgba(5,74,66,0.35);
+                transform: none;
+            }
+            .logout-btn {
+                display: flex; align-items: center; gap: 10px;
+                padding: 10px 14px;
+                border-radius: 2px;
+                border: 1px solid #7CB9AE;
+                background: transparent;
+                color: #B8F3C8;
+                font-weight: 500;
+                text-transform: uppercase;
+                font-size: 0.68rem;
+                font-family: 'IBM Plex Mono', monospace;
+                letter-spacing: 0.14em;
+                box-shadow: none;
+                cursor: pointer;
+                transition: background 0.12s ease;
+                margin-top: 15px;
+                text-decoration: none;
+            }
+            .logout-btn i { font-size: 0.9rem; width: 18px; text-align: center; }
+            .logout-btn:hover {
+                background: rgba(184,243,200,0.12);
+                border-color: #7CB9AE;
+                color: #B8F3C8;
+                transform: none;
+            }
+            .sidebar-footer {
+                margin-top: auto;
+                padding-top: 14px;
+                border-top: 1px dashed rgba(5,74,66,0.35);
+            }
+            .copyright {
+                font-size: 0.62rem;
+                color: #7CB9AE;
+                text-align: center;
+                margin-top: 10px;
+                font-weight: 400;
+                font-family: 'IBM Plex Mono', monospace;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+            }
+            .mobile-topbar {
+                display: none;
+                position: fixed; top: 0; left: 0; right: 0;
+                height: 52px;
+                background: #032E29;
+                border-bottom: 1px solid rgba(5,74,66,0.35);
+                border-top: 1px solid rgba(5,74,66,0.35);
+                z-index: 1000;
+                align-items: center;
+                padding: 0 14px;
+                gap: 10px;
+            }
+            .mobile-topbar .brand-icon {
+                width: 30px; height: 30px; font-size: 0.9rem;
+                border-radius: 2px; box-shadow: none;
+            }
+            .mobile-topbar h1 {
+                font-size: 0.95rem; font-weight: 600; color: #F7FFFC;
+                flex-grow: 1; text-transform: uppercase; letter-spacing: 0.08em;
+            }
+            .mobile-topbar .topbar-logout {
+                width: 32px; height: 32px;
+                border-radius: 2px;
+                border: 1px solid #7CB9AE;
+                background: transparent;
+                color: #B8F3C8;
+                display: flex; align-items: center; justify-content: center;
+                text-decoration: none; box-shadow: none; font-size: 0.9rem;
+            }
+            .mobile-topbar .topbar-logout:hover {
+                background: #B8F3C8; color: #032E29; border-color: #054A42;
+            }
+            .mobile-bottomnav {
+                display: none;
+                position: fixed; bottom: 0; left: 0; right: 0;
+                background: #032E29;
+                border-top: 1px solid rgba(5,74,66,0.35);
+                border-bottom: 1px solid rgba(5,74,66,0.35);
+                z-index: 1000;
+                justify-content: space-around;
+                align-items: center;
+                padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+            }
+            .mobile-bottomnav a {
+                display: flex; flex-direction: column; align-items: center; gap: 3px;
+                text-decoration: none;
+                color: #7CB9AE;
+                font-size: 0.52rem;
+                font-weight: 500;
+                font-family: 'IBM Plex Mono', monospace;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                padding: 6px 6px;
+                border-radius: 2px;
+                border: 1px solid transparent;
+                transition: all 0.12s ease;
+                flex: 1;
+            }
+            .mobile-bottomnav a i { font-size: 1rem; margin-bottom: 2px; }
+            .mobile-bottomnav a.active {
+                color: #032E29;
+                background: #F7FFFC;
+                border-color: rgba(5,74,66,0.35);
+                box-shadow: none;
+            }
+            .mobile-bottomnav a.active i { color: #032E29; }
+            .mobile-bottomnav a:hover { color: #F7FFFC; }
+            .main-content {
+                margin-left: var(--sidebar-width);
+                padding: 5vh 40px;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+            }
+            .container { max-width: 1400px; margin: 0 auto; width: 100%; }
+    
+            .intro-box {
+                color: #054A42;
+                padding: 52px 48px 36px;
+                border-radius: 3px;
+                border: 1px solid rgba(5,74,66,0.35);
+                margin-bottom: 28px;
+                position: relative;
+                overflow: visible;
+                box-shadow: none;
+                background: linear-gradient(#054A42,#054A42) 0 0 / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 0 0 / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 100% 0 / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 100% 0 / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 0 100% / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 0 100% / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 100% 100% / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 100% 100% / 1px 10px no-repeat, #F7FFFC;
+            }
+            .intro-box::before {
+                content: "KOLEJ KENANGA  ·  PENYELIA  ·  DWG-01";
+                position: absolute;
+                top: 0; left: 0; right: 0;
+                height: 32px;
+                background: #032E29;
+                color: #B8F3C8;
+                font-family: 'IBM Plex Mono', monospace;
+                font-size: 0.62rem;
+                font-weight: 500;
+                letter-spacing: 0.16em;
+                text-transform: uppercase;
+                display: flex;
+                align-items: center;
+                padding: 0 16px;
+                pointer-events: none;
+            }
+            .intro-box::after {
+                content: '';
+                position: absolute;
+                inset: 40px 12px 12px;
+                border: 1px dashed rgba(5,74,66,0.35);
+                pointer-events: none;
+            }
+            .intro-tag {
+                background: transparent;
+                color: #3D6B64;
+                padding: 0;
+                border-radius: 0;
+                border: 0;
+                font-size: 0.68rem;
+                font-weight: 500;
+                font-family: 'IBM Plex Mono', monospace;
+                text-transform: uppercase;
+                letter-spacing: 0.14em;
+                display: inline-block;
+                margin-bottom: 10px;
+                position: relative;
+                z-index: 1;
+            }
+            .intro-box h2 {
+                font-size: 2.4rem; font-weight: 700; line-height: 1.1;
+                margin-bottom: 16px; letter-spacing: -0.02em; color: #032E29;
+                text-transform: uppercase;
+                position: relative; z-index: 1;
+            }
+            .intro-scrollable {
+                max-height: 55vh; overflow-y: auto; padding-right: 12px;
+                position: relative; z-index: 1;
+            }
+            .intro-scrollable::-webkit-scrollbar { width: 6px; }
+            .intro-scrollable::-webkit-scrollbar-track { background: #E7F2EE; border: 1px solid rgba(5,74,66,0.35); }
+            .intro-scrollable::-webkit-scrollbar-thumb { background: #7CB9AE; border-radius: 0; }
+            .intro-box p {
+                font-size: 1rem; color: #3D6B64; margin-bottom: 14px; text-align: justify;
+            }
+            .intro-list {
+                list-style: none; margin: 14px 0;
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 8px;
+                background: #E7F2EE;
+                padding: 14px 18px;
+                border-radius: 2px;
+                border: 1px dashed rgba(5,74,66,0.35);
+                box-shadow: none;
+                position: relative; z-index: 1;
+            }
+            .intro-list li {
+                color: #054A42; font-size: 0.92rem; font-weight: 500;
+                display: flex; align-items: flex-start; gap: 10px;
+            }
+            .intro-list li i { color: #054A42; margin-top: 3px; }
+            .quick-links-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 14px;
+                width: 100%;
+                padding-bottom: 40px;
+                counter-reset: sheet;
+            }
+            .quick-link-card {
+                background: linear-gradient(#054A42,#054A42) 0 0 / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 0 0 / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 100% 0 / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 100% 0 / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 0 100% / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 0 100% / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 100% 100% / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 100% 100% / 1px 10px no-repeat, #F7FFFC;
+                border: 1px solid rgba(5,74,66,0.35);
+                border-radius: 2px;
+                padding: 22px 20px 16px;
+                display: flex; align-items: center; gap: 16px;
+                text-decoration: none;
+                color: #054A42;
+                font-weight: 600;
+                font-size: 1rem;
+                box-shadow: none;
+                position: relative;
+                transition: background 0.12s ease;
+            }
+            .quick-link-card::before {
+                counter-increment: sheet;
+                content: "SHT-" counter(sheet, decimal-leading-zero);
+                position: absolute;
+                top: 6px; right: 10px;
+                font-family: 'IBM Plex Mono', monospace;
+                font-size: 0.58rem;
+                font-weight: 500;
+                letter-spacing: 0.12em;
+                color: #3D6B64;
+                pointer-events: none;
+            }
+            .quick-link-card:hover {
+                border-color: #054A42;
+                background: linear-gradient(#054A42,#054A42) 0 0 / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 0 0 / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 100% 0 / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 100% 0 / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 0 100% / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 0 100% / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 100% 100% / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 100% 100% / 1px 10px no-repeat, #B8F3C8;
+                color: #032E29;
+                transform: none;
+                box-shadow: none;
+            }
+            .quick-link-card i {
+                font-size: 1.25rem; color: #054A42;
+                width: 32px; text-align: center;
+                transition: color 0.12s ease;
+            }
+            .quick-link-card:hover i { transform: none; color: #032E29; }
+    
+            @media (max-width: 1024px) and (min-width: 769px) {
+                .sidebar {
+                    width: 80px; padding: 20px 0; align-items: center;
+                    overflow-x: hidden; border-right: 1px solid rgba(5,74,66,0.35);
+                    box-shadow: 1px 0 0 rgba(5,74,66,0.18);
+                }
+                .brand h1, .user-card, .menu-title span, .nav-dropdown i.arrow,
+                .submenu, .copyright, .nav-links span { display: none; }
+                .brand-icon { margin: 0; }
+                .nav-dropdown summary, .nav-single, .nav-links > li > a {
+                    padding: 14px; justify-content: center; border-left-width: 2px;
+                }
+                .nav-dropdown summary .menu-title, .nav-single .menu-title { justify-content: center; }
+                .nav-dropdown summary i.main-icon, .nav-single i.main-icon, .nav-links a i {
+                    margin: 0; font-size: 1.25rem;
+                }
+                .logout-btn span { display: none; }
+                .logout-btn { justify-content: center; padding: 10px; margin-top: 8px; width: auto; }
+                .sidebar-footer { padding: 10px 10px 0; }
+                .main-content { margin-left: 80px; padding: 30px; justify-content: flex-start; padding-top: 40px; }
+                
+                .intro-scrollable { max-height: none; overflow-y: visible; }
+                .quick-links-grid { grid-template-columns: 1fr 1fr; }
+                .intro-list { grid-template-columns: 1fr 1fr; }
+                .intro-box { padding: 48px 28px 28px; }
+                .intro-box h2 { font-size: 1.9rem; }
+    
+            }
+            @media (max-width: 768px) {
+                body { overflow-y: auto; }
+                .sidebar { display: none; }
+                .mobile-topbar { display: flex; }
+                .mobile-bottomnav { display: flex; }
+                .main-content { margin-left: 0; padding: 68px 14px 76px; min-height: 100vh; justify-content: flex-start; }
+                
+                .intro-box { padding: 44px 16px 20px; border-radius: 2px; margin-bottom: 18px; }
+                .intro-box h2 { font-size: 1.55rem; margin-bottom: 10px; }
+                .intro-tag { font-size: 0.62rem; margin-bottom: 6px; }
+                .intro-box p { font-size: 0.88rem; }
+                .intro-scrollable { max-height: none; overflow-y: visible; padding-right: 0; }
+                .intro-list { grid-template-columns: 1fr; padding: 10px 12px; gap: 6px; }
+                .intro-list li { font-size: 0.85rem; }
+                .quick-links-grid { grid-template-columns: 1fr !important; gap: 10px; }
+                .quick-link-card { padding: 20px 16px 14px; font-size: 0.95rem; }
+                .quick-link-card i { font-size: 1.15rem; }
+    
+            }
+            @media (max-width: 360px) {
+                
+                .intro-box h2 { font-size: 1.3rem; }
+    
+                .mobile-bottomnav a { font-size: 0.46rem; }
+                .mobile-bottomnav a i { font-size: 0.9rem; }
+                .mobile-topbar h1 { font-size: 0.82rem; }
+            }
+    
+        </style>
+    </head>
+
+    <body>
+        <div class="mobile-topbar">
+            <div class="brand-icon"><i class="fas fa-university"></i></div>
+            <h1>EASYKenanga</h1>
+            <a href="{{$.logoutUrl}}" class="topbar-logout" title="Log Keluar"><i class="fas fa-sign-out-alt"></i></a>
+        </div>
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon"><i class="fas fa-university"></i></div>
+                <h1>EASYKenanga</h1>
+            </div>
+
+            <x-if $="(($user$.attributes.staff)==false)">
+                <div class="user-card" style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:10px;width:100%;">
+                        <div class="user-pic">
+                            <img src="https://studentphotos.unimas.my/{{$.no_matrik}}.jpg"
+                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                                alt="Profile" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fas fa-user" style="display:none;"></span>
+                        </div>
+                        <div class="user-details">
+                            <h4>{{$.nama_penuh}}</h4>
+                            <span>{{$.no_matrik}}</span>
+                        </div>
+                    </div>
+                    <div
+                        style="font-size:0.7rem;color:var(--text-muted);width:100%;border-top:1px solid var(--border-color);padding-top:5px;">
+                        <div style="margin-bottom:2px;"><strong>Kolej:</strong> {{$.kolej}}</div>
+                        <div style="margin-bottom:2px;"><strong>Blok:</strong> {{$.blok_kediaman}}</div>
+                        <div><strong>No. Bilik:</strong> {{$.no_apartmen}}</div>
+                    </div>
+                </div>
+                <x-else />
+                <div class="user-card" style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:10px;width:100%;">
+                        <div class="user-pic">
+                            <img src="https://directory.unimas.my/assets/images/staffpic/{{$.no_staf}}.jpg"
+                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                                alt="Profile" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fas fa-user" style="display:none;"></span>
+                        </div>
+                        <div class="user-details">
+                            <h4>{{$.nama_penuh}}</h4>
+                            <span>{{$.no_staf}}</span>
+                        </div>
+                    </div>
+                    <div
+                        style="font-size:0.7rem;color:var(--text-muted);width:100%;border-top:1px solid var(--border-color);padding-top:5px;">
+                        <div style="margin-bottom:2px;"><strong>PTj:</strong> {{$.ptj}}</div>
+                        <div><strong>Pejabat:</strong> {{$.pejabat}}</div>
+                    </div>
+                </div>
+            </x-if>
+
+            <ul class="nav-links">
+                <li>
+                    <a href="#urus-pengguna" class="nav-single">
+                        <div class="menu-title"><i class="fas fa-users-cog main-icon"></i> <span>Urus Pengguna</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <details class="nav-dropdown">
+                        <summary>
+                            <div class="menu-title"><i class="fas fa-folder-open main-icon"></i> <span>Borang</span>
+                            </div>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </summary>
+                        <ul class="submenu">
+                            <li><a href="#">Aduan kerosakan</a></li>
+                            <li><a href="#">Pendaftaran kolej</a></li>
+                            <li><a href="#">Pertukaran bilik</a></li>
+                            <li><a href="#">Daftar keluar bilik</a></li>
+                            <li><a href="#">Peminjaman fasiliti</a></li>
+                            <li><a href="#">Peminjaman kunci pendua</a></li>
+                            <li><a href="#">Penilaian kafeteria</a></li>
+                            <li><a href="#">Penutupan Sementara kafeteria</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="nav-dropdown">
+                        <summary>
+                            <div class="menu-title"><i class="fas fa-database main-icon"></i> <span>Dataset</span></div>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </summary>
+                        <ul class="submenu">
+                            <li><a href="#">Aduan kerosakan</a></li>
+                            <li><a href="#">Pertukaran bilik</a></li>
+                            <li><a href="#">Peminjaman fasiliti</a></li>
+                            <li><a href="#">Peminjaman kunci pendua</a></li>
+                            <li><a href="#">Penutupan kafeteria</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="nav-dropdown">
+                        <summary>
+                            <div class="menu-title"><i class="fas fa-chart-pie main-icon"></i> <span>Statistik</span>
+                            </div>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </summary>
+                        <ul class="submenu">
+                            <li><a href="#">Aduan kerosakan</a></li>
+                            <li><a href="#">Pendaftaran kolej</a></li>
+                            <li><a href="#">Pertukaran bilik</a></li>
+                            <li><a href="#">Daftar keluar bilik</a></li>
+                            <li><a href="#">Peminjaman fasiliti</a></li>
+                            <li><a href="#">Peminjaman kunci pendua</a></li>
+                            <li><a href="#">Penilaian kafeteria</a></li>
+                            <li><a href="#">Penutupan kafeteria</a></li>
+                        </ul>
+                    </details>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="{{$.logoutUrl}}" class="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Log
+                        Keluar</span></a>
+                <div class="copyright">&copy; 2026 Kolej Kenanga</div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+    <div class="container">
+        <section id="dataset">
+            <div class="intro-box">
+                <span class="intro-tag">Dataset (Penyelia)</span>
+                <h2>Senarai Dataset</h2>
+                <div class="intro-scrollable">
+                    <p>Sila pilih dataset yang berkaitan dari senarai di bawah.</p>
+                </div>
+            </div>
+            <div class="quick-links-grid">
+                <a href="#" class="quick-link-card"><i class="fas fa-tools"></i><span>Aduan kerosakan</span></a>
+                <a href="#" class="quick-link-card"><i class="fas fa-exchange-alt"></i><span>Pertukaran bilik</span></a>
+                <a href="#" class="quick-link-card"><i class="fas fa-basketball-ball"></i><span>Peminjaman fasiliti dan kemudahan</span></a>
+                <a href="#" class="quick-link-card"><i class="fas fa-key"></i><span>Peminjaman kunci pendua</span></a>
+            </div>
+        </section>
+    </div>
+</main>
+
+        <nav class="mobile-bottomnav">
+            <a href="#pengenalan" class="active"><i class="fas fa-home"></i> Utama</a>
+            <a href="#urus-pengguna"><i class="fas fa-users-cog"></i> Urus</a>
+            <a href="#borang"><i class="fas fa-folder-open"></i> Borang</a>
+            <a href="#dataset"><i class="fas fa-database"></i> Dataset</a>
+            <a href="#statistik"><i class="fas fa-chart-pie"></i> Statistik</a>
+        </nav>
+    </body>
+
+    <x-else />
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>EASYKenanga | Sistem Pengurusan Kolej Kediaman</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+            rel="stylesheet">
+
+        <style>
+
+            :root {
+                --sidebar-width: 280px;
+                --topnav-height: 64px;
+                --bg-body: #E7F2EE;
+                --bg-card: #F7FFFC;
+                --dark-blue: #054A42;
+                --royal-yellow: #F7FFFC;
+                --yellow-light: #E7F2EE;
+                --text-main: #054A42;
+                --text-muted: #3D6B64;
+                --border-color: rgba(5,74,66,0.35);
+                --border-brutal: 1px solid rgba(5,74,66,0.35);
+                --radius-lg: 3px;
+                --radius-pill: 2px;
+                --shadow-sm: none;
+                --shadow-md: none;
+                --shadow-brutal: none;
+                --ink: #054A42;
+                --deep: #032E29;
+                --mint: #7CB9AE;
+                --hl: #B8F3C8;
+                --paper: #E7F2EE;
+                --white: #F7FFFC;
+                --muted: #3D6B64;
+                --chrome: #F7FFFC;
+                
+            }
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            body {
+                font-family: 'IBM Plex Sans', sans-serif;
+                background-color: var(--bg-body);
+                background-image: repeating-linear-gradient(0deg, rgba(5,74,66,0.10) 0, rgba(5,74,66,0.10) 1px, transparent 1px, transparent 24px),repeating-linear-gradient(90deg, rgba(5,74,66,0.10) 0, rgba(5,74,66,0.10) 1px, transparent 1px, transparent 24px);
+                color: #054A42;
+                line-height: 1.6;
+                overflow-y: auto;
+                min-height: 100vh;
+            }
+    
+            .sidebar {
+                width: var(--sidebar-width);
+                background: #F7FFFC;
+                padding: 28px 22px;
+                height: 100vh;
+                position: fixed;
+                left: 0; top: 0;
+                display: flex;
+                flex-direction: column;
+                border-right: 1px solid rgba(5,74,66,0.35);
+                box-shadow: 1px 0 0 rgba(5,74,66,0.18);
+                z-index: 1000;
+                overflow-y: auto;
+            }
+            .sidebar::-webkit-scrollbar { width: 6px; }
+            .sidebar::-webkit-scrollbar-thumb { background: #7CB9AE; border-radius: 0; }
+            .brand { margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
+            .brand-icon {
+                width: 36px; height: 36px;
+                background: #F7FFFC;
+                color: #054A42;
+                border-radius: 2px;
+                border: 1px solid rgba(5,74,66,0.35);
+                box-shadow: none;
+                display: flex; align-items: center; justify-content: center;
+                font-size: 1.05rem;
+                flex-shrink: 0;
+            }
+            .brand h1 {
+                font-size: 1.05rem; font-weight: 600; color: #054A42;
+                letter-spacing: 0.08em; text-transform: uppercase;
+                font-family: 'IBM Plex Sans', sans-serif;
+            }
+            .user-card {
+                background: linear-gradient(#054A42,#054A42) 0 0 / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 0 0 / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 100% 0 / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 100% 0 / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 0 100% / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 0 100% / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 100% 100% / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 100% 100% / 1px 10px no-repeat, #F7FFFC;
+                background-color: #F7FFFC;
+                padding: 12px;
+                border-radius: 3px;
+                margin-bottom: 22px;
+                border: 1px solid rgba(5,74,66,0.35);
+                box-shadow: none;
+            }
+            .user-pic {
+                width: 40px; height: 40px;
+                background: #F7FFFC;
+                border-radius: 2px;
+                border: 1px solid rgba(5,74,66,0.35);
+                display: flex; align-items: center; justify-content: center;
+                font-size: 1.1rem; color: #054A42;
+                overflow: hidden; flex-shrink: 0;
+            }
+            .user-details h4 {
+                font-size: 0.82rem; font-weight: 600; margin-bottom: 2px; color: #054A42;
+            }
+            .user-details span {
+                font-size: 0.68rem; color: #3D6B64;
+                font-family: 'IBM Plex Mono', monospace;
+                letter-spacing: 0.06em;
+            }
+            .nav-links { list-style: none; flex-grow: 1; }
+            .nav-links li { margin-bottom: 4px; }
+            .nav-dropdown summary,
+            .nav-single,
+            .nav-links > li > a {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 9px 12px 9px 14px;
+                border-radius: 2px;
+                color: #3D6B64;
+                font-weight: 500;
+                font-size: 0.72rem;
+                font-family: 'IBM Plex Mono', monospace;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+                border: 1px solid transparent;
+                border-left: 2px solid transparent;
+                cursor: pointer;
+                list-style: none;
+                background: transparent;
+                text-decoration: none;
+            }
+            .nav-dropdown summary::-webkit-details-marker { display: none; }
+            .nav-dropdown summary .menu-title,
+            .nav-single .menu-title {
+                display: flex; align-items: center; gap: 10px;
+            }
+            .nav-dropdown summary i.main-icon,
+            .nav-single i.main-icon,
+            .nav-links > li > a i {
+                font-size: 0.95rem; width: 18px; text-align: center; transition: color 0.12s ease;
+            }
+            .nav-dropdown summary i.arrow {
+                font-size: 0.65rem; transition: transform 0.2s ease; opacity: 0.7;
+            }
+            .nav-dropdown summary:hover,
+            .nav-single:hover,
+            .nav-links > li > a:hover {
+                border-color: transparent;
+                border-left-color: #054A42;
+                color: #054A42;
+                background: rgba(184,243,200,0.45);
+                transform: none;
+            }
+            .nav-dropdown summary:hover i.main-icon,
+            .nav-single:hover i.main-icon,
+            .nav-links > li > a:hover i { color: #054A42; }
+            .nav-dropdown[open] summary,
+            .nav-links a.active {
+                color: #032E29;
+                border-color: rgba(5,74,66,0.35);
+                border-left-color: #054A42;
+                background: #B8F3C8;
+                box-shadow: none;
+            }
+            .nav-dropdown[open] summary i.main-icon,
+            .nav-links a.active i { color: #032E29; }
+            .nav-dropdown[open] summary i.arrow { transform: rotate(180deg); }
+            .submenu { list-style: none; padding: 4px 0 8px 36px; }
+            .submenu li { margin-bottom: 2px; }
+            .submenu a {
+                display: block;
+                padding: 5px 8px;
+                color: #3D6B64;
+                text-decoration: none;
+                font-size: 0.72rem;
+                font-weight: 400;
+                font-family: 'IBM Plex Sans', sans-serif;
+                letter-spacing: 0;
+                text-transform: none;
+                border-radius: 2px;
+                border: 1px dashed transparent;
+                transition: all 0.12s ease;
+            }
+            .submenu a:hover {
+                color: #054A42;
+                background: #B8F3C8;
+                border-color: rgba(5,74,66,0.35);
+                transform: none;
+            }
+            .logout-btn {
+                display: flex; align-items: center; gap: 10px;
+                padding: 10px 14px;
+                border-radius: 2px;
+                border: 1px solid #054A42;
+                background: transparent;
+                color: #054A42;
+                font-weight: 500;
+                text-transform: uppercase;
+                font-size: 0.68rem;
+                font-family: 'IBM Plex Mono', monospace;
+                letter-spacing: 0.14em;
+                box-shadow: none;
+                cursor: pointer;
+                transition: background 0.12s ease;
+                margin-top: 15px;
+                text-decoration: none;
+            }
+            .logout-btn i { font-size: 0.9rem; width: 18px; text-align: center; }
+            .logout-btn:hover {
+                background: #B8F3C8;
+                border-color: #054A42;
+                color: #054A42;
+                transform: none;
+            }
+            .sidebar-footer {
+                margin-top: auto;
+                padding-top: 14px;
+                border-top: 1px dashed rgba(5,74,66,0.35);
+            }
+            .copyright {
+                font-size: 0.62rem;
+                color: #3D6B64;
+                text-align: center;
+                margin-top: 10px;
+                font-weight: 400;
+                font-family: 'IBM Plex Mono', monospace;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+            }
+            .mobile-topbar {
+                display: none;
+                position: fixed; top: 0; left: 0; right: 0;
+                height: 52px;
+                background: #F7FFFC;
+                border-bottom: 1px solid rgba(5,74,66,0.35);
+                border-top: 1px solid rgba(5,74,66,0.35);
+                z-index: 1000;
+                align-items: center;
+                padding: 0 14px;
+                gap: 10px;
+            }
+            .mobile-topbar .brand-icon {
+                width: 30px; height: 30px; font-size: 0.9rem;
+                border-radius: 2px; box-shadow: none;
+            }
+            .mobile-topbar h1 {
+                font-size: 0.95rem; font-weight: 600; color: #054A42;
+                flex-grow: 1; text-transform: uppercase; letter-spacing: 0.08em;
+            }
+            .mobile-topbar .topbar-logout {
+                width: 32px; height: 32px;
+                border-radius: 2px;
+                border: 1px solid #054A42;
+                background: transparent;
+                color: #054A42;
+                display: flex; align-items: center; justify-content: center;
+                text-decoration: none; box-shadow: none; font-size: 0.9rem;
+            }
+            .mobile-topbar .topbar-logout:hover {
+                background: #B8F3C8; color: #032E29; border-color: #054A42;
+            }
+            .mobile-bottomnav {
+                display: none;
+                position: fixed; bottom: 0; left: 0; right: 0;
+                background: #F7FFFC;
+                border-top: 1px solid rgba(5,74,66,0.35);
+                border-bottom: 1px solid rgba(5,74,66,0.35);
+                z-index: 1000;
+                justify-content: space-around;
+                align-items: center;
+                padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+            }
+            .mobile-bottomnav a {
+                display: flex; flex-direction: column; align-items: center; gap: 3px;
+                text-decoration: none;
+                color: #3D6B64;
+                font-size: 0.52rem;
+                font-weight: 500;
+                font-family: 'IBM Plex Mono', monospace;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                padding: 6px 6px;
+                border-radius: 2px;
+                border: 1px solid transparent;
+                transition: all 0.12s ease;
+                flex: 1;
+            }
+            .mobile-bottomnav a i { font-size: 1rem; margin-bottom: 2px; }
+            .mobile-bottomnav a.active {
+                color: #032E29;
+                background: #B8F3C8;
+                border-color: rgba(5,74,66,0.35);
+                box-shadow: none;
+            }
+            .mobile-bottomnav a.active i { color: #032E29; }
+            .mobile-bottomnav a:hover { color: #054A42; }
+            .main-content {
+                margin-left: var(--sidebar-width);
+                padding: 5vh 40px;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+            }
+            .container { max-width: 1400px; margin: 0 auto; width: 100%; }
+    
+            .intro-box {
+                color: #054A42;
+                padding: 52px 48px 36px;
+                border-radius: 3px;
+                border: 1px solid rgba(5,74,66,0.35);
+                margin-bottom: 28px;
+                position: relative;
+                overflow: visible;
+                box-shadow: none;
+                background: linear-gradient(#054A42,#054A42) 0 0 / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 0 0 / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 100% 0 / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 100% 0 / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 0 100% / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 0 100% / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 100% 100% / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 100% 100% / 1px 10px no-repeat, #F7FFFC;
+            }
+            .intro-box::before {
+                content: "KOLEJ KENANGA  ·  USER  ·  DWG-01";
+                position: absolute;
+                top: 0; left: 0; right: 0;
+                height: 32px;
+                background: #7CB9AE;
+                color: #032E29;
+                font-family: 'IBM Plex Mono', monospace;
+                font-size: 0.62rem;
+                font-weight: 500;
+                letter-spacing: 0.16em;
+                text-transform: uppercase;
+                display: flex;
+                align-items: center;
+                padding: 0 16px;
+                pointer-events: none;
+            }
+            .intro-box::after {
+                content: '';
+                position: absolute;
+                inset: 40px 12px 12px;
+                border: 1px dashed rgba(5,74,66,0.35);
+                pointer-events: none;
+            }
+            .intro-tag {
+                background: transparent;
+                color: #3D6B64;
+                padding: 0;
+                border-radius: 0;
+                border: 0;
+                font-size: 0.68rem;
+                font-weight: 500;
+                font-family: 'IBM Plex Mono', monospace;
+                text-transform: uppercase;
+                letter-spacing: 0.14em;
+                display: inline-block;
+                margin-bottom: 10px;
+                position: relative;
+                z-index: 1;
+            }
+            .intro-box h2 {
+                font-size: 2.4rem; font-weight: 700; line-height: 1.1;
+                margin-bottom: 16px; letter-spacing: -0.02em; color: #032E29;
+                text-transform: uppercase;
+                position: relative; z-index: 1;
+            }
+            .intro-scrollable {
+                max-height: 55vh; overflow-y: auto; padding-right: 12px;
+                position: relative; z-index: 1;
+            }
+            .intro-scrollable::-webkit-scrollbar { width: 6px; }
+            .intro-scrollable::-webkit-scrollbar-track { background: #E7F2EE; border: 1px solid rgba(5,74,66,0.35); }
+            .intro-scrollable::-webkit-scrollbar-thumb { background: #7CB9AE; border-radius: 0; }
+            .intro-box p {
+                font-size: 1rem; color: #3D6B64; margin-bottom: 14px; text-align: justify;
+            }
+            .intro-list {
+                list-style: none; margin: 14px 0;
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 8px;
+                background: #E7F2EE;
+                padding: 14px 18px;
+                border-radius: 2px;
+                border: 1px dashed rgba(5,74,66,0.35);
+                box-shadow: none;
+                position: relative; z-index: 1;
+            }
+            .intro-list li {
+                color: #054A42; font-size: 0.92rem; font-weight: 500;
+                display: flex; align-items: flex-start; gap: 10px;
+            }
+            .intro-list li i { color: #054A42; margin-top: 3px; }
+            .quick-links-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 14px;
+                width: 100%;
+                padding-bottom: 40px;
+                counter-reset: sheet;
+            }
+            .quick-link-card {
+                background: linear-gradient(#054A42,#054A42) 0 0 / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 0 0 / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 100% 0 / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 100% 0 / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 0 100% / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 0 100% / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 100% 100% / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 100% 100% / 1px 10px no-repeat, #F7FFFC;
+                border: 1px solid rgba(5,74,66,0.35);
+                border-radius: 2px;
+                padding: 22px 20px 16px;
+                display: flex; align-items: center; gap: 16px;
+                text-decoration: none;
+                color: #054A42;
+                font-weight: 600;
+                font-size: 1rem;
+                box-shadow: none;
+                position: relative;
+                transition: background 0.12s ease;
+            }
+            .quick-link-card::before {
+                counter-increment: sheet;
+                content: "SHT-" counter(sheet, decimal-leading-zero);
+                position: absolute;
+                top: 6px; right: 10px;
+                font-family: 'IBM Plex Mono', monospace;
+                font-size: 0.58rem;
+                font-weight: 500;
+                letter-spacing: 0.12em;
+                color: #3D6B64;
+                pointer-events: none;
+            }
+            .quick-link-card:hover {
+                border-color: #054A42;
+                background: linear-gradient(#054A42,#054A42) 0 0 / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 0 0 / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 100% 0 / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 100% 0 / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 0 100% / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 0 100% / 1px 10px no-repeat,linear-gradient(#054A42,#054A42) 100% 100% / 10px 1px no-repeat,linear-gradient(#054A42,#054A42) 100% 100% / 1px 10px no-repeat, #B8F3C8;
+                color: #032E29;
+                transform: none;
+                box-shadow: none;
+            }
+            .quick-link-card i {
+                font-size: 1.25rem; color: #054A42;
+                width: 32px; text-align: center;
+                transition: color 0.12s ease;
+            }
+            .quick-link-card:hover i { transform: none; color: #032E29; }
+    
+            @media (max-width: 1024px) and (min-width: 769px) {
+                .sidebar {
+                    width: 80px; padding: 20px 0; align-items: center;
+                    overflow-x: hidden; border-right: 1px solid rgba(5,74,66,0.35);
+                    box-shadow: 1px 0 0 rgba(5,74,66,0.18);
+                }
+                .brand h1, .user-card, .menu-title span, .nav-dropdown i.arrow,
+                .submenu, .copyright, .nav-links span { display: none; }
+                .brand-icon { margin: 0; }
+                .nav-dropdown summary, .nav-single, .nav-links > li > a {
+                    padding: 14px; justify-content: center; border-left-width: 2px;
+                }
+                .nav-dropdown summary .menu-title, .nav-single .menu-title { justify-content: center; }
+                .nav-dropdown summary i.main-icon, .nav-single i.main-icon, .nav-links a i {
+                    margin: 0; font-size: 1.25rem;
+                }
+                .logout-btn span { display: none; }
+                .logout-btn { justify-content: center; padding: 10px; margin-top: 8px; width: auto; }
+                .sidebar-footer { padding: 10px 10px 0; }
+                .main-content { margin-left: 80px; padding: 30px; justify-content: flex-start; padding-top: 40px; }
+                
+                .intro-scrollable { max-height: none; overflow-y: visible; }
+                .quick-links-grid { grid-template-columns: 1fr 1fr; }
+                .intro-list { grid-template-columns: 1fr 1fr; }
+                .intro-box { padding: 48px 28px 28px; }
+                .intro-box h2 { font-size: 1.9rem; }
+    
+            }
+            @media (max-width: 768px) {
+                body { overflow-y: auto; }
+                .sidebar { display: none; }
+                .mobile-topbar { display: flex; }
+                .mobile-bottomnav { display: flex; }
+                .main-content { margin-left: 0; padding: 68px 14px 76px; min-height: 100vh; justify-content: flex-start; }
+                
+                .intro-box { padding: 44px 16px 20px; border-radius: 2px; margin-bottom: 18px; }
+                .intro-box h2 { font-size: 1.55rem; margin-bottom: 10px; }
+                .intro-tag { font-size: 0.62rem; margin-bottom: 6px; }
+                .intro-box p { font-size: 0.88rem; }
+                .intro-scrollable { max-height: none; overflow-y: visible; padding-right: 0; }
+                .intro-list { grid-template-columns: 1fr; padding: 10px 12px; gap: 6px; }
+                .intro-list li { font-size: 0.85rem; }
+                .quick-links-grid { grid-template-columns: 1fr !important; gap: 10px; }
+                .quick-link-card { padding: 20px 16px 14px; font-size: 0.95rem; }
+                .quick-link-card i { font-size: 1.15rem; }
+    
+            }
+            @media (max-width: 360px) {
+                
+                .intro-box h2 { font-size: 1.3rem; }
+    
+                .mobile-bottomnav a { font-size: 0.46rem; }
+                .mobile-bottomnav a i { font-size: 0.9rem; }
+                .mobile-topbar h1 { font-size: 0.82rem; }
+            }
+    
+        </style>
+    </head>
+
+    <body>
+        <div class="mobile-topbar">
+            <div class="brand-icon"><i class="fas fa-university"></i></div>
+            <h1>EASYKenanga</h1>
+            <a href="{{$.logoutUrl}}" class="topbar-logout" title="Log Keluar"><i class="fas fa-sign-out-alt"></i></a>
+        </div>
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon"><i class="fas fa-university"></i></div>
+                <h1>EASYKenanga</h1>
+            </div>
+
+            <x-if $="(($user$.attributes.staff)==false)">
+                <div class="user-card" style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:10px;width:100%;">
+                        <div class="user-pic">
+                            <img src="https://studentphotos.unimas.my/{{$.no_matrik}}.jpg"
+                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                                alt="Profile" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fas fa-user" style="display:none;"></span>
+                        </div>
+                        <div class="user-details">
+                            <h4>{{$.nama_penuh}}</h4>
+                            <span>{{$.no_matrik}}</span>
+                        </div>
+                    </div>
+                    <div
+                        style="font-size:0.7rem;color:var(--text-muted);width:100%;border-top:1px solid var(--border-color);padding-top:5px;">
+                        <div style="margin-bottom:2px;"><strong>Kolej:</strong> {{$.kolej}}</div>
+                        <div style="margin-bottom:2px;"><strong>Blok:</strong> {{$.blok_kediaman}}</div>
+                        <div><strong>No. Bilik:</strong> {{$.no_apartmen}}</div>
+                    </div>
+                </div>
+                <x-else />
+                <div class="user-card" style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:10px;width:100%;">
+                        <div class="user-pic">
+                            <img src="https://directory.unimas.my/assets/images/staffpic/{{$.no_staf}}.jpg"
+                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                                alt="Profile" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fas fa-user" style="display:none;"></span>
+                        </div>
+                        <div class="user-details">
+                            <h4>{{$.nama_penuh}}</h4>
+                            <span>{{$.no_staf}}</span>
+                        </div>
+                    </div>
+                    <div
+                        style="font-size:0.7rem;color:var(--text-muted);width:100%;border-top:1px solid var(--border-color);padding-top:5px;">
+                        <div style="margin-bottom:2px;"><strong>PTj:</strong> {{$.ptj}}</div>
+                        <div><strong>Pejabat:</strong> {{$.pejabat}}</div>
+                    </div>
+                </div>
+            </x-if>
+
+            <ul class="nav-links">
+                <li>
+                    <details class="nav-dropdown">
+                        <summary>
+                            <div class="menu-title"><i class="fas fa-folder-open main-icon"></i> <span>Borang</span>
+                            </div>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </summary>
+                        <ul class="submenu">
+                            <li><a href="#">Aduan kerosakan</a></li>
+                            <li><a href="#">Pendaftaran kolej</a></li>
+                            <li><a href="#">Pertukaran bilik</a></li>
+                            <li><a href="#">Daftar keluar bilik</a></li>
+                            <li><a href="#">Peminjaman fasiliti</a></li>
+                            <li><a href="#">Peminjaman kunci pendua</a></li>
+                            <li><a href="#">Penilaian kafeteria</a></li>
+                            <li><a href="#">Penutupan kafeteria</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="nav-dropdown">
+                        <summary>
+                            <div class="menu-title"><i class="fas fa-database main-icon"></i> <span>Dataset</span></div>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </summary>
+                        <ul class="submenu">
+                            <li><a href="#">Aduan kerosakan</a></li>
+                            <li><a href="#">Pertukaran bilik</a></li>
+                            <li><a href="#">Peminjaman fasiliti</a></li>
+                            <li><a href="#">Peminjaman kunci pendua</a></li>
+                            <li><a href="#">Penutupan kafeteria</a></li>
+                        </ul>
+                    </details>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="{{$.logoutUrl}}" class="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Log
+                        Keluar</span></a>
+                <div class="copyright">&copy; 2026 Kolej Kenanga</div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+    <div class="container">
+        <section id="dataset">
+            <div class="intro-box">
+                <span class="intro-tag">Dataset</span>
+                <h2>Senarai Dataset</h2>
+                <div class="intro-scrollable">
+                    <p>Sila pilih dataset yang berkaitan dari senarai di bawah.</p>
+                </div>
+            </div>
+            <div class="quick-links-grid">
+                <a href="#" class="quick-link-card"><i class="fas fa-tools"></i><span>Aduan kerosakan</span></a>
+                <a href="#" class="quick-link-card"><i class="fas fa-exchange-alt"></i><span>Pertukaran bilik</span></a>
+                <a href="#" class="quick-link-card"><i class="fas fa-basketball-ball"></i><span>Peminjaman fasiliti dan kemudahan</span></a>
+                <a href="#" class="quick-link-card"><i class="fas fa-key"></i><span>Peminjaman kunci pendua</span></a>
+            </div>
+        </section>
+    </div>
+</main>
+
+        <nav class="mobile-bottomnav">
+            <a href="#pengenalan" class="active"><i class="fas fa-home"></i> Utama</a>
+            <a href="#borang"><i class="fas fa-folder-open"></i> Borang</a>
+            <a href="#dataset"><i class="fas fa-database"></i> Dataset</a>
+        </nav>
+    </body>
+</x-if>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const sidebarDropdowns = document.querySelectorAll(".nav-dropdown");
+        sidebarDropdowns.forEach(dropdown => {
+            dropdown.addEventListener("toggle", function () {
+                if (this.open) {
+                    sidebarDropdowns.forEach(other => {
+                        if (other !== this) other.removeAttribute("open");
+                    });
+                }
+            });
+        });
+    });
+</script>
+
+</html>
